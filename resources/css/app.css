@@ -1,0 +1,23 @@
+/* Loaded only by the admin SPA (resources/views/admin.blade.php), so scan only its sources. */
+@import 'tailwindcss' source(none);
+@import './design-tokens.css';
+
+@source '../react/admin';
+@source '../react/shared';
+@source '../views/admin.blade.php';
+
+@theme {
+    --font-sans:   'Montserrat', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-arabic: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+/* ── Global base ── */
+body {
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+}
+
+/* ── Arabic RTL typography ── */
+[dir="rtl"] {
+    font-family: var(--font-arabic);
+}

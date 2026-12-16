@@ -1,0 +1,19 @@
+{
+    "key": "ai-assistant",
+    "name": "المساعد الذكي",
+    "description": "مساعد العملاء في المتجر (Gemini): يبحث في السيارات ويقارن ويحسب الأقساط. + سالم: مساعد شخصي للإدارة والمبيعات (Claude أو ChatGPT) يقرأ التقارير والطلبات والحملات، ويتوقع الإيرادات ونجاح الحملات ويصدر تقارير PDF في نسخة Enterprise.",
+    "version": "1.1.0",
+    "enabled": true,
+    "all_employees": true,
+    "provider": "App\\Modules\\AiAssistant\\AiAssistantServiceProvider",
+    "admin": {
+        "path": "/admin/ai-assistant",
+        "label": "المساعد الذكي"
+    },
+    "permissions": [
+        "manage-ai-assistant"
+    ],
+    "dependencies": [
+        "sitekit/core:^1.0"
+    ]
+}

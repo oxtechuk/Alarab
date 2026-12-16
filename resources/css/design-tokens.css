@@ -1,0 +1,71 @@
+/* ==============================
+   TAMEED CRM — DESIGN TOKENS
+   ============================== */
+
+/* Tenant Branding — overridable per tenant via JS */
+:root {
+  --tenant-primary:       #002F29;
+  --tenant-primary-hover: #001F1B;
+  --tenant-secondary:     #D5F500;
+  --tenant-accent:        #D5F500;
+  --tenant-sidebar-bg:    #002F29;
+  --tenant-logo-url:      "/images/logo.png";
+  --tenant-company-name:  "تعميد";
+  --tenant-warm-white:    #F5F4EF;
+
+  /* Backward Compatibility Aliases for Public Components */
+  --brand-primary-color:   var(--tenant-primary);
+  --brand-secondary-color: var(--tenant-secondary);
+  --brand-accent-color:    var(--tenant-accent);
+
+  /* App Structure — NEVER override */
+  --app-bg:            #F4F6F8;
+  --surface-primary:   #FFFFFF;
+  --surface-secondary: #F8F9FA;
+
+  /* Borders */
+  --border-default: #E7EAEE;
+  --border-strong:  #D8DDE3;
+
+  /* Typography */
+  --text-primary:   #20252B;
+  --text-secondary: #727D89;
+  --text-muted:     #9AA3AD;
+
+  /* Semantic Status Colors — IMMUTABLE, never driven by tenant branding */
+  --status-success:    #16A36A;
+  --status-success-bg: #ECFBF3;
+  --status-warning:    #E9A23B;
+  --status-warning-bg: #FEF7EC;
+  --status-danger:     #DC5555;
+  --status-danger-bg:  #FEF2F2;
+  --status-info:       #3986D9;
+  --status-info-bg:    #EFF6FF;
+  --status-neutral:    #8A929B;
+  --status-neutral-bg: #F4F6F8;
+
+  /* Spacing — 4px base scale */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+
+  /* Transition */
+  --transition-fast:   150ms ease;
+  --transition-normal: 200ms ease;
+}

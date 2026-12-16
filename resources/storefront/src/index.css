@@ -1,0 +1,161 @@
+@import '@fontsource/alexandria/400.css';
+@import '@fontsource/alexandria/500.css';
+@import '@fontsource/alexandria/600.css';
+@import '@fontsource/alexandria/700.css';
+@import '@fontsource/alexandria/900.css';
+@import '@fontsource/montserrat/400.css';
+@import '@fontsource/montserrat/500.css';
+@import '@fontsource/montserrat/600.css';
+@import '@fontsource/montserrat/700.css';
+@import '@fontsource/montserrat/900.css';
+@import 'tailwindcss';
+
+/* Design tokens — from "Design System 2027" in Figma */
+@theme {
+  --color-brand: #d71920;        /* Brand Red */
+  --color-brand-dark: #a3121a;   /* Deep Red */
+  --color-ink: #000000;          /* Deep Black */
+  --color-charcoal: #1e1e1e;     /* Charcoal */
+  --color-graphite: #4a4a4a;     /* Graphite */
+  --color-silver: #b9b9b9;       /* Silver */
+  --color-neutral: #f2f1ee;      /* Neutral */
+  --color-tint: #fbe4e5;         /* Red Tint */
+
+  --font-ar: 'Alexandria', system-ui, sans-serif;
+  --font-en: 'Montserrat', system-ui, sans-serif;
+
+  /* Type scale (size / line-height) */
+  --text-display: 64px;
+  --text-display--line-height: 76px;
+  --text-h1: 44px;
+  --text-h1--line-height: 56px;
+  --text-h2: 34px;
+  --text-h2--line-height: 46px;
+  --text-h3: 24px;
+  --text-h3--line-height: 34px;
+  --text-lead: 18px;
+  --text-lead--line-height: 30px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-sm: 14px;
+  --text-sm--line-height: 22px;
+  --text-xs: 12px;
+  --text-xs--line-height: 20px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink;
+    font-family: var(--font-ar);
+  }
+  html[lang='en'] body {
+    font-family: var(--font-en);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-10 xl:px-16;
+  }
+  /* Latin text / numbers inside Arabic content */
+  .latin {
+    font-family: var(--font-en);
+  }
+}
+
+/* Alexandria's Arabic glyphs are tall (dots + descenders): the Latin-tuned leading of the type scale makes
+   multi-line Arabic headings collide. Unlayered on purpose, so it wins over the leading-* utilities. */
+html[lang='ar'] :is(h1, h2, h3):not(.latin) {
+  line-height: 1.45;
+}
+
+/* Horizontal scroll rows (tabs, chips) without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Range slider (down payment) */
+.range-brand {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+.range-brand::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #1e1e1e;
+  cursor: pointer;
+}
+.range-brand::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #1e1e1e;
+  cursor: pointer;
+}
+
+/* Brands marquee: the track holds the list twice and slides by one copy, so the loop is seamless.
+   LTR slides left, RTL slides right. Pauses on hover / keyboard focus; static scroll row for reduced motion. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  --marquee-shift: -50%;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+[dir='rtl'] .marquee-track {
+  --marquee-shift: 50%;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(var(--marquee-shift)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-track > [data-clone] {
+    display: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
