@@ -1,0 +1,11 @@
+# Shared hosting: the domain points at the project root, so serve everything from public/.
+# (Not needed when the web server's document root is already set to public/.)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Never expose project files if mod_rewrite is missing.
+<FilesMatch "^(\.env.*|composer\.(json|lock)|package(-lock)?\.json|artisan|VERSION)$">
+    Require all denied
+</FilesMatch>

@@ -56,7 +56,7 @@ type TimelineItem =
 
 /* ---------- formatting helpers ---------- */
 
-import i18n from '../../i18n';
+import i18n from '../i18n';
 
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 const daysAgo = (iso: string) => Math.round((startOfDay(new Date()) - startOfDay(new Date(iso))) / 86400000);

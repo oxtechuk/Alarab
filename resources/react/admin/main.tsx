@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { I18nextProvider } from 'react-i18next';
 import '../../css/app.css';
-import i18n, { getAdminLanguage, switchAdminLanguage } from '../i18n';
+import i18n, { getAdminLanguage, switchAdminLanguage } from './i18n';
 import { AuthProvider } from './context/AuthContext';
 import { AppRoutes } from './routes/AppRoutes';
 

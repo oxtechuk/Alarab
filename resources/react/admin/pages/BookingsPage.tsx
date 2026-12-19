@@ -2,7 +2,7 @@ import React, { useState, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { keepPreviousData, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import i18n from '../../i18n';
+import i18n from '../i18n';
 import { useDebouncedValue } from '../../shared/hooks/useDebouncedValue';
 import { apiClient } from '../api/client';
 import { useAuth } from '../context/AuthContext';

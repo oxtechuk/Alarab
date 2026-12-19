@@ -51,7 +51,7 @@ export interface CrudTableManagerProps {
     customActions?: (row: any) => React.ReactNode;
 }
 
-import i18n from '../../../i18n';
+import i18n from '../../../admin/i18n';
 
 export function formatLocaleString(val: any): string {
     if (val === null || val === undefined) return '-';

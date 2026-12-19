@@ -52,7 +52,7 @@ import {
 } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { switchAdminLanguage } from '../../i18n';
+import { switchAdminLanguage } from '../i18n';
 import { apiClient } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { Badge } from '../components/ui/Badge';

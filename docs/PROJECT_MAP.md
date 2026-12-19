@@ -85,25 +85,13 @@ Providers/        AppServiceProvider, ApiResponseServiceProvider, SitekitModuleS
 
 ## 7. Frontend (`resources/react/`)
 
-Entries (vite.config.js): `resources/react/main.tsx` (store), `resources/react/admin/main.tsx` (admin). Output `public/build` (gitignored).
+Vite entry (vite.config.js): `resources/react/admin/main.tsx` only. Output `public/build` (gitignored).
 
-**Store SPA**
-```
-main.tsx, i18n.ts, style.css
-routes/index.tsx     React.lazy pages + Suspense skeletons
-pages/               HomePage, AllCarsPage, CarDetailsPage, ComparePage, OffersPage, BlogsPage, BlogDetailsPage, AboutPage,
-                     ContactPage, FinanceCalculatorPage, CarRequestPage, BrandsPage, BrandLandingPage, Terms, Privacy, NotFound, RootLayout
-components/<feature>/  about, blogs, calculator, car-details, car-request, compare, contact-us, offers-page, skeletons, seo, footer-parts
-services/api/        http.ts (axios + attribution injection) + <domain>.service.ts (calls /api/v1/store/*)
-hooks/               page data hooks (React Query), useSeoEntry, useCarSearch...
-store/               Zustand: language.store, settings.store
-lib/query-client.ts  QueryClient (staleTime 5 min)
-types/ interfaces/ constants/ utils/ helpers/ assets/
-```
+**Store frontend** = the project storefront in `resources/storefront` (Al Araba Al Mawthouqa, own package.json), built with `php artisan sitekit:storefront:build` into `public/storefront` (gitignored). The old bundled store SPA (`resources/react/main.tsx` etc.) was removed on 2026-12-19; without a built storefront the store pages render an empty shell.
 
 **Admin SPA** (`resources/react/admin/`)
 ```
-main.tsx            own QueryClient (staleTime 5 min)
+main.tsx            own QueryClient (staleTime 5 min); i18n.ts = admin translations (public/locales/admin/*.json)
 routes/AppRoutes.tsx  lazy pages under AdminLayout + RequireAuth (+ sub-module routes)
 api/client.ts       axios, withCredentials + XSRF. A request interceptor prefixes '/api/v1' and de-duplicates it,
                     so both '/cars' and '/api/v1/cars' work
@@ -124,7 +112,7 @@ index.ts            barrel exports
 Backend for these: `Api/V1/{Catalog,Client,Cms}SubModuleController`, `BrandingController`, models `Company` / `CompanyBranding`.
 Admin API responses: `{ success, message, data, meta? }`; paginated `meta.{current_page,last_page,total,...}`. With axios: `res.data.data`.
 
-`resources/js` + `resources/css` = old Vue/ERP leftovers (not in the Vite build).
+`resources/js` = old Vue/ERP leftovers (not in the Vite build). `resources/css/app.css` is imported by the admin.
 
 ## 8. Tests & tooling
 

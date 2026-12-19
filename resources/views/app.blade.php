@@ -83,16 +83,8 @@
     <link rel="canonical" href="{{ $canonicalUrl ?? rtrim(url()->current(), '/') }}" />
     @endif
     <meta name="robots" content="{{ $metaRobots ?? 'index, follow' }}" />
+    <meta name="google-site-verification" content="qZ2A9mdbRBFeo9_NhzMPz_vz7CIbwPyX04asb3SrTj0" />
     <meta name="ssr-seo-path" content="{{ rawurldecode('/' . ltrim(request()->path(), '/')) }}" />
-
-    @if (empty($storefront))
-    <!-- Cairo Font (High-Performance WOFF2 Subsets with font-display: swap) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    {{-- Non-blocking: the page paints with the system font, then swaps to Cairo once its CSS arrives. --}}
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
-    @endif
 
     {!! app(\App\Services\Storefront\StorefrontSlots::class)->render(\App\Services\Storefront\StorefrontSlots::HEAD) !!}
 
@@ -210,8 +202,7 @@
     <!-- Project storefront (built from config('sitekit.storefront.path')) -->
     {!! $storefront['head'] !!}
     @else
-    @viteReactRefresh
-    @vite('resources/react/main.tsx')
+    <!-- Storefront not built: run "php artisan sitekit:storefront:build" -->
     @endif
 </head>
 <body>
@@ -230,7 +221,7 @@
     <!-- End Meta Pixel (noscript) -->
     @endif
 
-    <div id="{{ $storefront['root_id'] ?? 'root' }}">@if (empty($storefront))@include('partials.boot-skeleton')@endif @if (! empty($seoContent))@include('partials.seo-content')@endif</div>
+    <div id="{{ $storefront['root_id'] ?? 'root' }}">@if (! empty($seoContent))@include('partials.seo-content')@endif</div>
 
     @if (! empty($storefront['body']))
     {!! $storefront['body'] !!}

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getAdminLanguage } from '../../i18n';
+import { getAdminLanguage } from '../i18n';
 
 export const apiClient = axios.create({
     headers: {
