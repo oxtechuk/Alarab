@@ -9,7 +9,7 @@ export const brands: Brand[] = [
   { id: 4, slug: 'mercedes-benz', name: 'Mercedes-Benz', logo: `${IMG}/brands/mercedes-benz.webp` },
   { id: 5, slug: 'kia', name: 'Kia', logo: `${IMG}/brands/kia.webp` },
   { id: 6, slug: 'ford', name: 'Ford', logo: `${IMG}/brands/ford.webp` },
-  { id: 7, slug: 'jetour', name: 'Jetour', logo: '' },
+  { id: 7, slug: 'jetour', name: 'Jetour', logo: `${IMG}/brands/jetour.webp` },
 ];
 const brand = (slug: string) => brands.find((b) => b.slug === slug)!;
 

@@ -136,7 +136,41 @@ function modelName(c: SkCar): string {
 const gallery = (images: string[], label: (n: number) => Localized): CarImage[] =>
   images.map((src, i) => ({ src, label: label(i + 1), fit: 'cover' as const }));
 
-export const toBrand = (b: SkBrand): Brand => ({ id: b.id, slug: b.slug, name: b.name, logo: b.logo ?? '' });
+/** Real brand logos shipped in public/images/brands (file name = slug) */
+const BRAND_LOGOS = new Set([
+  'aston-martin', 'audi', 'bentley', 'bmw', 'byd', 'cadillac', 'changan', 'chery', 'chevrolet', 'chrysler', 'dodge',
+  'dongfeng', 'exeed', 'ferrari', 'ford', 'geely', 'genesis', 'gmc', 'great-wall', 'haval', 'honda', 'hongqi', 'hyundai',
+  'infiniti', 'isuzu', 'jac', 'jaguar', 'jeep', 'jetour', 'kia', 'lamborghini', 'land-rover', 'lexus', 'lincoln',
+  'mercedes-benz', 'tesla', 'toyota',
+]);
+
+/** Arabic names and spelling variants → logo file */
+const BRAND_ALIASES: Record<string, string> = {
+  mercedes: 'mercedes-benz', 'مرسيدس': 'mercedes-benz', 'مرسيدس-بنز': 'mercedes-benz', 'تويوتا': 'toyota', 'هيونداي': 'hyundai',
+  'هونداي': 'hyundai', 'كيا': 'kia', 'بي-إم-دبليو': 'bmw', 'تسلا': 'tesla', 'فورد': 'ford', 'شيفروليه': 'chevrolet',
+  'جي-إم-سي': 'gmc', 'هوندا': 'honda', 'لكزس': 'lexus', 'جيتور': 'jetour', 'جيلي': 'geely', 'شيري': 'chery',
+  'شانجان': 'changan', 'هافال': 'haval', 'جينيسيس': 'genesis', 'جيب': 'jeep', 'دودج': 'dodge', 'كاديلاك': 'cadillac',
+  'إيسوزو': 'isuzu', 'ايسوزو': 'isuzu', 'أودي': 'audi', 'اودي': 'audi', 'لاند-روفر': 'land-rover', 'لينكولن': 'lincoln',
+  'إنفينيتي': 'infiniti', 'انفينيتي': 'infiniti', 'بي-واي-دي': 'byd', 'هونشي': 'hongqi', 'اكسيد': 'exeed', 'جاك': 'jac',
+  'landrover': 'land-rover', 'greatwall': 'great-wall', 'astonmartin': 'aston-martin',
+};
+
+const brandKey = (text?: string | null) => (text ?? '').trim().toLowerCase().replace(/\s+/g, '-');
+
+/** Built-in logo for a brand, matched by slug, then by name */
+function builtInBrandLogo(b: SkBrand): string | undefined {
+  for (const key of [brandKey(b.slug), brandKey(b.name)]) {
+    const file = BRAND_LOGOS.has(key) ? key : BRAND_ALIASES[key];
+    if (file) return `${import.meta.env.BASE_URL}images/brands/${file}.webp`;
+  }
+  return undefined;
+}
+
+/** A logo uploaded from the dashboard (/storage/...) wins; seeded placeholders and broken absolute URLs give way to the built-in one */
+export const toBrand = (b: SkBrand): Brand => {
+  const uploaded = b.logo && /\/storage\//.test(b.logo) ? b.logo : undefined;
+  return { id: b.id, slug: b.slug, name: b.name, logo: uploaded ?? builtInBrandLogo(b) ?? b.logo ?? '' };
+};
 
 export function toCar(c: SkCar | SkCarDetail): Car {
   const detail = c as Partial<SkCarDetail>;
