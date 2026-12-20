@@ -82,6 +82,10 @@ export interface Slide {
   title: Localized;
   subtitle: Localized;
   image: string;
+  /** Optional portrait image shown on small screens */
+  mobileImage?: string;
+  /** A finished design with its text baked in: shown as-is, without the text overlay */
+  isBanner?: boolean;
   cta: { label: Localized; href: string };
 }
 

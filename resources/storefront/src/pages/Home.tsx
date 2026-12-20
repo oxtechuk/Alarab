@@ -21,6 +21,33 @@ function HeroCarousel() {
   const total = slides.length;
   const go = (delta: number) => setIndex((i) => (i + delta + total) % total);
 
+  if (s.isBanner) {
+    const side =
+      'latin absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-2xl leading-none text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink md:size-12';
+    return (
+      <section className="relative overflow-hidden bg-ink" aria-roledescription="carousel">
+        <Link to={s.cta.href} className="block" aria-label={l(s.title)}>
+          <picture key={s.id}>
+            {s.mobileImage && <source media="(max-width: 767px)" srcSet={s.mobileImage} />}
+            <img src={s.image} alt={l(s.title)} fetchPriority="high" decoding="async" className="block h-auto w-full animate-fade-in" />
+          </picture>
+        </Link>
+        {total > 1 && (
+          <>
+            <button onClick={() => go(-1)} aria-label={d.home.prevSlide} className={cn(side, 'start-3 md:start-6')}>
+              <span className="ltr:hidden">›</span>
+              <span className="rtl:hidden">‹</span>
+            </button>
+            <button onClick={() => go(1)} aria-label={d.home.nextSlide} className={cn(side, 'end-3 md:end-6')}>
+              <span className="ltr:hidden">‹</span>
+              <span className="rtl:hidden">›</span>
+            </button>
+          </>
+        )}
+      </section>
+    );
+  }
+
   return (
     <section className="relative h-[460px] overflow-hidden bg-ink md:h-[584px]" aria-roledescription="carousel">
       <Img key={s.id} src={s.image} alt={l(s.title)} priority sizes="100vw" className="absolute inset-0 size-full animate-fade-in object-cover [filter:saturate(0.4)_brightness(0.94)]" />

@@ -200,11 +200,14 @@ export function toCarQuery(f: CarFilters, perPage: number): SkCarQuery {
 
 /* ---------------------------------------------------------------- content */
 
+/** A slide without a title is a designed banner (text baked into the image); its description is the alt text */
 export const toSlide = (s: SkHeroSlide): Slide => ({
   id: s.id,
-  title: L(s.title),
+  title: L(s.title || s.description),
   subtitle: L(s.subtitle || s.description),
   image: s.image_desktop || s.image || '',
+  mobileImage: s.image_mobile || undefined,
+  isBanner: !s.title?.trim(),
   cta: { label: s.button_text ? L(s.button_text) : both((d) => d.common.viewAllCars), href: toPath(s.button_url, '/cars') },
 });
 
