@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
 import { PageSkeleton } from '@/components/ui/Skeleton';
 import Home from '@/pages/Home';
@@ -32,7 +32,8 @@ export default function App() {
             <Route path="compare" element={<Compare />} />
             <Route path="offers" element={<Offers />} />
             <Route path="finance-calculator" element={<FinanceCalculator />} />
-            <Route path="custom-request" element={<CustomRequest />} />
+            <Route path="request-car" element={<CustomRequest />} />
+            <Route path="custom-request" element={<Navigate to="/request-car" replace />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
             <Route path="blog" element={<Blog />} />

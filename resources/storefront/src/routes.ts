@@ -12,5 +12,6 @@ export const routes = {
   contact: '/contact',
   blog: '/blog',
   article: (slug: string) => `/blog/${slug}`,
-  customRequest: '/custom-request',
+  /** Served by Laravel (store.request-car) so a direct visit or refresh gets the page, not a 404 */
+  customRequest: '/request-car',
 };

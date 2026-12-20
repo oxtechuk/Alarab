@@ -33,7 +33,7 @@ export interface CrudColumn {
 export interface CrudFormField {
     name: string;
     label: string;
-    type: 'text' | 'textarea' | 'number' | 'switch' | 'select' | 'file' | 'color';
+    type: 'text' | 'textarea' | 'number' | 'switch' | 'select' | 'file' | 'color' | 'date';
     options?: { label: string; value: string | number }[];
     required?: boolean;
     multilingual?: boolean; // Renders AR and EN
@@ -161,6 +161,10 @@ export const CrudTableManager: React.FC<CrudTableManagerProps> = ({
                     item[`${field.name}_translations`]?.en ||
                     item[field.name]?.en ||
                     '';
+            } else if (field.type === 'date' && typeof item[field.name] === 'string') {
+                initData[field.name] = item[field.name].slice(0, 10);
+            } else if (field.type === 'select' && item[field.name] === null) {
+                initData[field.name] = '';
             }
         });
         setFormData(initData);

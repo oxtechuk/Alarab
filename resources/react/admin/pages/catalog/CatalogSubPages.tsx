@@ -1,5 +1,7 @@
 import React from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import { apiClient } from '../../api/client';
 import { CrudTableManager, formatLocaleString } from '../../../shared/components/crm/CrudTableManager';
 
 // 1. Brands Page
@@ -229,6 +231,16 @@ export const SafetyFeaturesPage: React.FC = () => {
 // 9. Offers Manager Page
 export const OffersManagerPage: React.FC = () => {
     const { t } = useTranslation('admin');
+    // The car picked here is shown on the storefront offer (backend syncs car_id into the car_offer pivot)
+    const { data: carOptions = [] } = useQuery({
+        queryKey: ['admin', 'cars', { per_page: 100, purpose: 'offer-options' }],
+        queryFn: async () => {
+            const res = await apiClient.get('/cars', { params: { per_page: 100 } });
+            const cars: { id: number; name: string; year?: number | string }[] = res.data.data ?? [];
+            return cars.map((car) => ({ value: car.id, label: car.year ? `${car.name} (${car.year})` : car.name }));
+        },
+    });
+
     return (
         <CrudTableManager
             title={t('catalog.offers_title')}
@@ -237,6 +249,7 @@ export const OffersManagerPage: React.FC = () => {
             columns={[
                 { key: 'image', title: t('catalog.offer_banner'), type: 'image' },
                 { key: 'title', title: t('catalog.offer_title') },
+                { key: 'car', title: 'السيارة', render: (_val, row) => row.car?.name ?? '-' },
                 {
                     key: 'discount_percent',
                     title: t('catalog.discount_percent'),
@@ -257,8 +270,22 @@ export const OffersManagerPage: React.FC = () => {
             ]}
             formFields={[
                 { name: 'title', label: t('catalog.offer_title'), type: 'text', required: true, multilingual: true },
+                { name: 'description', label: 'وصف العرض', type: 'text', multilingual: true },
+                { name: 'car_id', label: 'السيارة المرتبطة بالعرض', type: 'select', options: carOptions },
+                {
+                    name: 'tag',
+                    label: 'نوع العرض',
+                    type: 'select',
+                    options: [
+                        { value: 'finance', label: 'عرض تمويل' },
+                        { value: 'model', label: 'عرض على موديل' },
+                        { value: 'cash', label: 'عرض كاش' },
+                    ],
+                },
                 { name: 'discount_percent', label: t('catalog.discount_percent'), type: 'number', placeholder: '15' },
                 { name: 'special_price', label: t('catalog.special_price'), type: 'number' },
+                { name: 'special_installment', label: 'القسط الشهري الخاص', type: 'number' },
+                { name: 'ends_at', label: 'تاريخ انتهاء العرض', type: 'date' },
                 { name: 'image', label: t('catalog.offer_banner'), type: 'file' },
                 { name: 'is_active', label: t('catalog.activate_offer'), type: 'switch' },
             ]}

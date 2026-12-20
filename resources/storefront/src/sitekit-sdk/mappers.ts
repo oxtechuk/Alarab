@@ -133,8 +133,27 @@ function modelName(c: SkCar): string {
   return stripped || c.name;
 }
 
+const DEV_HOSTS = ['localhost', '127.0.0.1'];
+
+/**
+ * Image URLs saved by seeders on a dev machine (http://localhost/images/offer.png) point nowhere on the live site:
+ * keep the path and load it from this site instead.
+ */
+export function img(url?: string | null): string {
+  if (!url) return '';
+  try {
+    const parsed = new URL(url, window.location.origin);
+    if (DEV_HOSTS.includes(parsed.hostname) && parsed.hostname !== window.location.hostname) {
+      return `${window.location.origin}${parsed.pathname}${parsed.search}`;
+    }
+  } catch {
+    // not a URL: return as is
+  }
+  return url;
+}
+
 const gallery = (images: string[], label: (n: number) => Localized): CarImage[] =>
-  images.map((src, i) => ({ src, label: label(i + 1), fit: 'cover' as const }));
+  images.map((src, i) => ({ src: img(src), label: label(i + 1), fit: 'cover' as const }));
 
 /** Real brand logos shipped in public/images/brands (file name = slug) */
 const BRAND_LOGOS = new Set([
@@ -169,7 +188,7 @@ function builtInBrandLogo(b: SkBrand): string | undefined {
 /** A logo uploaded from the dashboard (/storage/...) wins; seeded placeholders and broken absolute URLs give way to the built-in one */
 export const toBrand = (b: SkBrand): Brand => {
   const uploaded = b.logo && /\/storage\//.test(b.logo) ? b.logo : undefined;
-  return { id: b.id, slug: b.slug, name: b.name, logo: uploaded ?? builtInBrandLogo(b) ?? b.logo ?? '' };
+  return { id: b.id, slug: b.slug, name: b.name, logo: img(uploaded ?? builtInBrandLogo(b) ?? b.logo) };
 };
 
 export function toCar(c: SkCar | SkCarDetail): Car {
@@ -196,7 +215,7 @@ export function toCar(c: SkCar | SkCarDetail): Car {
     monthly: c.min_installment ?? 0,
     availability: toAvailability(c.availability_status),
     isFeatured: c.is_featured,
-    image: c.main_image || c.thumbnail || '',
+    image: img(c.main_image || c.thumbnail),
     gallery: {
       exterior: gallery(exterior, (n) => both((d) => `${d.car.exterior} ${n}`)),
       interior: gallery(interior, (n) => both((d) => `${d.car.interior} ${n}`)),
@@ -239,8 +258,8 @@ export const toSlide = (s: SkHeroSlide): Slide => ({
   id: s.id,
   title: L(s.title || s.description),
   subtitle: L(s.subtitle || s.description),
-  image: s.image_desktop || s.image || '',
-  mobileImage: s.image_mobile || undefined,
+  image: img(s.image_desktop || s.image),
+  mobileImage: img(s.image_mobile) || undefined,
   isBanner: !s.title?.trim(),
   cta: { label: s.button_text ? L(s.button_text) : both((d) => d.common.viewAllCars), href: toPath(s.button_url, '/cars') },
 });
@@ -255,7 +274,7 @@ export function toOffer(o: SkOffer, featured: boolean): Offer {
     subtitle: L(o.description),
     description: L(o.description),
     tag: OFFER_TAGS.includes(o.tag as OfferTag) ? (o.tag as OfferTag) : 'model',
-    image: o.image || o.cars?.[0]?.main_image || `${import.meta.env.BASE_URL}images/banners/promo-portrait.webp`,
+    image: img(o.image || o.cars?.[0]?.main_image) || `${import.meta.env.BASE_URL}images/banners/promo-portrait.webp`,
     imageFit: o.image ? 'cover' : 'contain',
     endsAt: o.ends_at ?? undefined,
     badge: o.discount_percent ? L(`-${Math.round(o.discount_percent)}%`) : undefined,
@@ -274,7 +293,7 @@ export function toArticle(p: SkBlogPost, featured = false): Article {
     excerpt: L(p.excerpt),
     category: L(p.categories?.[0]?.name),
     tags: ARTICLE_TAGS.includes(p.tag as ArticleTag) ? [p.tag as ArticleTag] : [],
-    image: p.thumbnail || '',
+    image: img(p.thumbnail),
     publishedAt: p.published_at ?? '',
     readMinutes: Math.max(1, p.reading_time ?? 1),
     isFeatured: featured,
@@ -323,7 +342,7 @@ export const toFaq = (f: SkFaq): Faq => ({ id: f.id, question: L(f.question), an
 
 export const toTestimonial = (t: SkTestimonial): Testimonial => ({ id: t.id, quote: L(t.content), name: L(t.name), role: L(t.title) });
 
-export const toPartner = (p: SkPartner): Partner => ({ id: p.id, name: p.name, logo: p.logo ?? '' });
+export const toPartner = (p: SkPartner): Partner => ({ id: p.id, name: p.name, logo: img(p.logo) });
 
 /** Branch as stored in the admin (Settings → Branches) */
 interface SkBranch {

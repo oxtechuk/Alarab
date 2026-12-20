@@ -63,7 +63,7 @@ export default function Header() {
           <button onClick={toggleLang} className="latin px-1 text-sm text-ink hover:text-brand-dark" aria-label="Switch language">
             <span className="font-[Alexandria]">{d.nav.switchLang}</span>
           </button>
-          <ButtonLink to={routes.calculator} className="hidden w-[130px] sm:inline-flex">
+          <ButtonLink to={routes.customRequest} className="hidden w-[130px] sm:inline-flex">
             {d.common.requestCar}
           </ButtonLink>
           <button
@@ -102,7 +102,7 @@ export default function Header() {
             <NavLink to={routes.blog} className="border-b border-neutral py-4 text-base text-ink">
               {d.nav.blog}
             </NavLink>
-            <ButtonLink to={routes.calculator} size="lg" className="mt-6 w-full">
+            <ButtonLink to={routes.customRequest} size="lg" className="mt-6 w-full">
               {d.common.requestCar}
             </ButtonLink>
           </nav>

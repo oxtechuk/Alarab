@@ -104,5 +104,6 @@ class CarCacheService extends BaseCacheService
     public function forgetCars(): void
     {
         $this->forget('cars.filters');
+        $this->forget('cars.meta.counts');
     }
 }

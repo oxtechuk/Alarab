@@ -39,5 +39,6 @@ class OfferCacheService extends BaseCacheService
     public function forgetOffers(): void
     {
         $this->forget('offers.data');
+        $this->forget('offers.featured_offer');
     }
 }
