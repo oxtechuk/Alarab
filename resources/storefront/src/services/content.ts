@@ -14,9 +14,38 @@ import type { Article, CustomerVideo, Faq, Offer, Partner, SiteSettings, Slide, 
 
 const mock = () => import('@/data/mock/content');
 
+const BANNERS = `${import.meta.env.BASE_URL}images/banners`;
+
+/** Designed banners shipped with the storefront: always shown first, before the slides from the dashboard */
+const BUILT_IN_SLIDES: Slide[] = [
+  {
+    id: -1,
+    title: { ar: 'المنصة الأولى لتمويل السيارات الفاخرة', en: 'The leading platform for premium car financing' },
+    subtitle: { ar: '', en: '' },
+    image: `${BANNERS}/hero-financing.webp`,
+    mobileImage: `${BANNERS}/promo-portrait.webp`,
+    isBanner: true,
+    cta: { label: { ar: 'تصفح السيارات', en: 'Browse cars' }, href: '/cars' },
+  },
+  {
+    id: -2,
+    title: { ar: 'سيارتك القادمة بثقة وأمان', en: 'Your next car, with trust and peace of mind' },
+    subtitle: { ar: '', en: '' },
+    image: `${BANNERS}/hero-trust.webp`,
+    isBanner: true,
+    cta: { label: { ar: 'تصفح السيارات', en: 'Browse cars' }, href: '/cars' },
+  },
+];
+
 export async function getSlides(): Promise<Slide[]> {
-  if (USE_MOCK) return mockDelay((await mock()).slides);
-  return cached('home:slides', async () => ((await SitekitApi.home()).hero_slides ?? []).map(toSlide));
+  if (USE_MOCK) return mockDelay([...BUILT_IN_SLIDES, ...(await mock()).slides]);
+  return cached('home:slides', async () => {
+    try {
+      return [...BUILT_IN_SLIDES, ...((await SitekitApi.home()).hero_slides ?? []).map(toSlide)];
+    } catch {
+      return BUILT_IN_SLIDES;
+    }
+  });
 }
 
 export async function getOffers(): Promise<Offer[]> {

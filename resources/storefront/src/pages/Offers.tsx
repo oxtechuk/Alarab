@@ -35,7 +35,13 @@ function FeaturedOffer({ offer }: { offer: Offer }) {
   return (
     <section className="grid gap-8 lg:grid-cols-[minmax(0,824px)_360px] lg:justify-between">
       <figure className="flex flex-col gap-4">
-        <Img src={offer.image} alt={l(offer.title)} priority sizes="(min-width: 1024px) 824px, 100vw" className="aspect-[824/519] w-full rounded-[4px] object-cover" />
+        <Img
+          src={offer.image}
+          alt={l(offer.title)}
+          priority
+          sizes="(min-width: 1024px) 824px, 100vw"
+          className={cn('aspect-[824/519] w-full rounded-[4px]', offer.imageFit === 'contain' ? 'bg-neutral object-contain' : 'object-cover')}
+        />
         <figcaption className="text-sm text-graphite">{d.offers.caption}</figcaption>
       </figure>
 
@@ -128,7 +134,15 @@ export default function Offers() {
         ) : featured ? (
           <FeaturedOffer offer={featured} />
         ) : (
-          <p className="py-16 text-center text-graphite">{d.common.noResults}</p>
+          <Link to={routes.calculator} className="mx-auto block max-w-[420px]">
+            <img
+              src={`${import.meta.env.BASE_URL}images/banners/promo-portrait.webp`}
+              alt={d.offers.title}
+              width={676}
+              height={815}
+              className="h-auto w-full rounded-[6px]"
+            />
+          </Link>
         )}
       </div>
 

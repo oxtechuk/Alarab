@@ -221,7 +221,7 @@ export function toOffer(o: SkOffer, featured: boolean): Offer {
     subtitle: L(o.description),
     description: L(o.description),
     tag: OFFER_TAGS.includes(o.tag as OfferTag) ? (o.tag as OfferTag) : 'model',
-    image: o.image || o.cars?.[0]?.main_image || '',
+    image: o.image || o.cars?.[0]?.main_image || `${import.meta.env.BASE_URL}images/banners/promo-portrait.webp`,
     imageFit: o.image ? 'cover' : 'contain',
     endsAt: o.ends_at ?? undefined,
     badge: o.discount_percent ? L(`-${Math.round(o.discount_percent)}%`) : undefined,
