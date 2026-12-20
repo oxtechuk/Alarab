@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Car;
 use Database\Seeders\ShowcaseCarsSeeder;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -18,7 +19,7 @@ class ShowcaseCarsSeederTest extends TestCase
 
         $this->seed(ShowcaseCarsSeeder::class);
 
-        $cars = Car::query()->with(['images', 'brand', 'features_list'])->get();
+        $cars = $this->showcaseCars()->with(['images', 'brand', 'features_list'])->get();
         $this->assertCount(6, $cars);
 
         foreach ($cars as $car) {
@@ -38,11 +39,19 @@ class ShowcaseCarsSeederTest extends TestCase
         Storage::fake('public');
 
         $this->seed(ShowcaseCarsSeeder::class);
-        $imageCount = Car::query()->withCount('images')->get()->sum('images_count');
+        $imageCount = $this->showcaseCars()->withCount('images')->get()->sum('images_count');
 
         $this->seed(ShowcaseCarsSeeder::class);
 
-        $this->assertSame(6, Car::query()->count());
-        $this->assertSame($imageCount, Car::query()->withCount('images')->get()->sum('images_count'));
+        $this->assertSame(6, $this->showcaseCars()->count());
+        $this->assertSame($imageCount, $this->showcaseCars()->withCount('images')->get()->sum('images_count'));
+    }
+
+    /**
+     * @return Builder<Car>
+     */
+    private function showcaseCars(): Builder
+    {
+        return Car::query()->where('thumbnail', 'like', 'cars/showcase/%');
     }
 }

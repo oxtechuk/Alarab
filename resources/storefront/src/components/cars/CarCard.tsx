@@ -14,6 +14,9 @@ export function useCarText() {
   };
 }
 
+/** One branded thumbnail for every car card; the car's real photos stay on its details page */
+const CAR_THUMBNAIL = `${import.meta.env.BASE_URL}images/cars/car-thumbnail.webp`;
+
 export default function CarCard({ car, className }: { car: Car; className?: string }) {
   const { d, l } = useI18n();
   const { specsLine, money } = useCarText();
@@ -25,12 +28,11 @@ export default function CarCard({ car, className }: { car: Car; className?: stri
         className,
       )}
     >
-      <Link to={routes.car(car.slug)} className="flex h-[204px] items-center justify-center bg-neutral p-4">
+      <Link to={routes.car(car.slug)} className="flex h-[204px] items-center justify-center overflow-hidden bg-[#ececec]">
         <Img
-          src={car.image}
+          src={CAR_THUMBNAIL}
           alt={`${car.brand.name} ${car.model}`}
-          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-          className="h-[178px] w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+          className="size-full object-cover object-[center_60%] transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </Link>
 
