@@ -16,10 +16,7 @@ class DatabaseSeeder extends Seeder
         $this->call(AdminSeeder::class);
         $this->call(CalculatorDefaultsSeeder::class);
         $this->call(ContactSourcesSeeder::class);
-        $this->call(CarSeeder::class);
-        $this->call(CarImportSeeder::class);
+        $this->call(AlarabCarsSeeder::class);
         $this->call(HomeSectionSeeder::class);
-        $this->call(OfferSeeder::class);
-        $this->call(BlogPostSeeder::class);
     }
 }
