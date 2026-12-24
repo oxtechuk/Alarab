@@ -293,8 +293,8 @@ function CarSlot({
 
   return (
     <div className="flex flex-col items-center gap-2 rounded-[10px] bg-white px-6 pt-8 pb-6 text-center">
-      <Link to={routes.car(car.slug)} className="mb-4 flex h-[210px] w-full items-center justify-center">
-        <Img src={car.image} alt={car.model} className="max-h-full w-full max-w-[424px] object-contain" />
+      <Link to={routes.car(car.slug)} className="mb-4 flex aspect-[5/4] w-full max-w-[360px] items-center justify-center overflow-hidden rounded-[8px] bg-[#e4e4e2]">
+        <Img src={car.image} alt={car.model} sizes="(min-width: 768px) 360px, 90vw" className="size-full object-cover object-[center_58%]" />
       </Link>
       <p className="latin text-sm text-graphite">
         {car.brand.name} · {car.year}

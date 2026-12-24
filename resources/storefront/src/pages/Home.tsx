@@ -300,7 +300,7 @@ function BudgetSection() {
               <tr key={c.id} className="border-b border-neutral transition-colors hover:bg-neutral/40">
                 <td className="px-4 py-3">
                   <Link to={routes.car(c.slug)} className="flex items-center gap-[15px]">
-                    <Img src={c.image} alt={c.model} sizes="112px" className="h-[58px] w-28 object-contain" />
+                    <Img src={c.image} alt={c.model} sizes="120px" className="h-[68px] w-[88px] shrink-0 rounded-[6px] bg-[#ececec] object-cover object-[center_58%]" />
                     <span className="flex flex-col gap-[3px]">
                       <span className="latin text-base font-semibold">{c.model}</span>
                       <span className="latin text-xs font-medium text-graphite">

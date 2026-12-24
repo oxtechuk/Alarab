@@ -80,8 +80,8 @@ export default function CarDetails() {
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_186px] lg:gap-8">
             <div
               className={cn(
-                'relative flex aspect-[920/507] items-center justify-center overflow-hidden rounded-[8px]',
-                isCutout(stageImg) ? 'bg-[radial-gradient(ellipse_at_40%_20%,#c9a227_0%,#6b5410_35%,#1e1e1e_75%)]' : 'bg-charcoal',
+                'relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[8px]',
+                isCutout(stageImg) ? 'bg-[radial-gradient(ellipse_at_40%_20%,#c9a227_0%,#6b5410_35%,#1e1e1e_75%)]' : 'bg-[#e4e4e2]',
               )}
             >
               <Img
@@ -90,7 +90,7 @@ export default function CarDetails() {
                 alt={`${car.brand.name} ${car.model}`}
                 priority
                 sizes="(min-width: 1024px) 60vw, 100vw"
-                className={cn('animate-fade-in', isCutout(stageImg) ? 'max-h-[75%] w-[75%] object-contain drop-shadow-2xl' : 'size-full object-cover')}
+                className={cn('animate-fade-in', isCutout(stageImg) ? 'max-h-[75%] w-[75%] object-contain drop-shadow-2xl' : 'size-full object-contain')}
               />
             </div>
             <div className="grid grid-cols-4 gap-2.5 lg:grid-cols-1 lg:content-start">
@@ -99,13 +99,13 @@ export default function CarDetails() {
                   key={i}
                   onClick={() => setActive(i)}
                   className={cn(
-                    'aspect-[200/120] overflow-hidden rounded-[6px] border-2 bg-neutral transition-colors',
+                    'aspect-[4/3] overflow-hidden rounded-[6px] border-2 bg-[#e4e4e2] transition-colors',
                     i === active ? 'border-brand' : 'border-transparent hover:border-silver',
                   )}
                   aria-label={l(t.label)}
                   aria-pressed={i === active}
                 >
-                  <Img src={t.src} alt={l(t.label)} sizes="120px" className={cn('size-full', isCutout(t) ? 'bg-white object-contain' : 'object-cover')} />
+                  <Img src={t.src} alt={l(t.label)} sizes="180px" className={cn('size-full', isCutout(t) ? 'bg-white object-contain' : 'object-cover object-[center_58%]')} />
                 </button>
               ))}
             </div>
@@ -170,7 +170,7 @@ export default function CarDetails() {
                 ))}
               </ul>
             </div>
-            {car.cabinImage && <Img src={car.cabinImage} alt={d.car.cabinTitle} className="aspect-[580/300] w-full rounded-[8px] object-cover" />}
+            {car.cabinImage && <Img src={car.cabinImage} alt={d.car.cabinTitle} className="aspect-[16/9] w-full rounded-[8px] object-cover" />}
           </div>
         </section>
       )}
@@ -202,7 +202,7 @@ export default function CarDetails() {
                 src={p.src}
                 alt={l(p.label)}
                 sizes="(min-width: 1024px) 300px, 50vw"
-                className={cn('aspect-[276/190] w-full rounded-[6px]', isCutout(p) ? 'bg-neutral object-contain p-2' : 'object-cover')}
+                className={cn('aspect-[4/3] w-full rounded-[6px]', isCutout(p) ? 'bg-neutral object-contain p-2' : 'object-cover object-[center_58%]')}
               />
               <figcaption className="text-sm text-graphite">{l(p.label)}</figcaption>
             </figure>
