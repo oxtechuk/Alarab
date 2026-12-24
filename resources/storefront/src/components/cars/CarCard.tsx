@@ -28,49 +28,49 @@ export default function CarCard({ car, className }: { car: Car; className?: stri
         className,
       )}
     >
-      <Link to={routes.car(car.slug)} className="flex h-[204px] items-center justify-center overflow-hidden bg-[#ececec]">
+      <Link to={routes.car(car.slug)} className="flex aspect-[5/4] w-full items-center justify-center overflow-hidden bg-[#ececec]">
         <Img
           src={car.image || CAR_THUMBNAIL}
           alt={`${car.brand.name} ${car.model}`}
           sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-          className="size-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+          className="size-full object-cover object-[center_58%] transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </Link>
 
-      <div className="flex flex-1 flex-col gap-2.5 px-[18px] pt-4 pb-[13px]">
-        <div className="flex flex-col gap-[5px]">
-          <div className="flex items-center justify-between gap-1.5 text-xs font-medium text-graphite">
+      <div className="flex flex-1 flex-col gap-1.5 px-4 pt-3 pb-3">
+        <div className="flex flex-col gap-0.5">
+          <div className="flex items-center justify-between gap-1.5 text-[11px] font-medium text-graphite">
             <span>{l(car.categoryLabel)}</span>
             <span className="latin">
               {car.brand.name} · {car.year}
             </span>
           </div>
-          <h3 className="latin text-h3 leading-[29px] font-semibold">
+          <h3 className="latin text-lg leading-snug font-semibold">
             <Link to={routes.car(car.slug)} className="hover:text-brand-dark">
               {car.model}
             </Link>
           </h3>
-          <p className="text-xs font-medium whitespace-pre text-graphite">{specsLine(car)}</p>
+          <p className="text-[11px] font-medium whitespace-pre text-graphite">{specsLine(car)}</p>
         </div>
 
-        <div className="my-1 h-px bg-neutral" />
+        <div className="my-0.5 h-px bg-neutral" />
 
         <div className="flex items-end justify-between gap-3">
-          <div className="flex flex-col gap-[3px]">
-            <span className="text-xs font-medium text-graphite">{d.common.cashPrice}</span>
-            <span className="text-base font-semibold">{money(car.price)}</span>
+          <div className="flex flex-col">
+            <span className="text-[11px] font-medium text-graphite">{d.common.cashPrice}</span>
+            <span className="text-sm font-semibold">{money(car.price)}</span>
           </div>
-          <div className="flex flex-col gap-[3px] text-end">
-            <span className="text-xs font-medium text-graphite">{d.common.monthly}</span>
-            <span className="text-base font-semibold">{money(car.monthly)}</span>
+          <div className="flex flex-col text-end">
+            <span className="text-[11px] font-medium text-graphite">{d.common.monthly}</span>
+            <span className="text-sm font-semibold">{money(car.monthly)}</span>
           </div>
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-2">
-          <ArrowLink to={routes.calculatorFor(car.slug)} tone="brand">
+        <div className="mt-auto flex items-center justify-between gap-3 pt-1">
+          <ArrowLink to={routes.calculatorFor(car.slug)} tone="brand" className="text-xs">
             {d.common.requestThisCar}
           </ArrowLink>
-          <ArrowLink to={routes.compareWith(car.slug)} tone="muted">
+          <ArrowLink to={routes.compareWith(car.slug)} tone="muted" className="text-xs">
             {d.common.compare}
           </ArrowLink>
         </div>
