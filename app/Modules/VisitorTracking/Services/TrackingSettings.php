@@ -40,7 +40,7 @@ class TrackingSettings
             'banner' => [
                 'position' => 'bottom',
                 'primary_color' => '#1877F2',
-                'show_reopen_button' => true,
+                'show_reopen_button' => false,
                 'policy_url' => '/privacy',
                 'ar' => [
                     'title' => 'نستخدم ملفات تعريف الارتباط (الكوكيز)',

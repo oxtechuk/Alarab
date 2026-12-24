@@ -1,12 +1,14 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useAsync } from '@/hooks/useAsync';
 import { getCar } from '@/services/cars';
 import { registerInterest, submitCustomRequest } from '@/services/leads';
 import StepsHeader, { NextStepsList, SidePanel, StepHeading, StepsWorkspace } from '@/components/steps/StepsHeader';
 import { CarPicker, ContactStep, emptyContact, loadState, MoneyField, saveState, YesNo, type ContactData } from '@/components/steps/shared';
-import { Button, ButtonLink, FieldShell, RadioCard, inputClass } from '@/components/ui';
+import { Button, ButtonLink, FieldShell, Img, RadioCard, inputClass } from '@/components/ui';
 import { StepsSkeleton } from '@/components/ui/Skeleton';
+import { formatNumber } from '@/lib/format';
 import { routes } from '@/routes';
 
 const KEY = 'alaraba.custom-request';
@@ -37,12 +39,40 @@ const initial: State = {
 
 export default function CustomRequest() {
   const { d, fmt } = useI18n();
-  const [s, setS] = useState<State>(() => loadState(KEY, initial));
+  const [params] = useSearchParams();
+  const paramCar = params.get('car') ?? '';
+  const [s, setS] = useState<State>(() => {
+    const saved = loadState(KEY, initial);
+    if (paramCar) {
+      return {
+        ...saved,
+        step: saved.carSlug === paramCar && saved.step === 4 ? 1 : saved.step === 2 ? 1 : saved.step,
+        mode: 'catalog',
+        carSlug: paramCar,
+        carName: '',
+        requestId: undefined,
+      };
+    }
+    return saved;
+  });
   // Only the chosen catalog car is loaded; the picker searches the catalog itself.
   const { data: car, loading } = useAsync(() => getCar(s.carSlug), [s.carSlug]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const patch = (p: Partial<State>) => setS((prev) => ({ ...prev, ...p }));
+
+  useEffect(() => {
+    if (paramCar && paramCar !== s.carSlug) {
+      setS((prev) => ({
+        ...prev,
+        step: 1,
+        mode: 'catalog',
+        carSlug: paramCar,
+        carName: '',
+        requestId: undefined,
+      }));
+    }
+  }, [paramCar, s.carSlug]);
 
   useEffect(() => {
     saveState(KEY, s);
@@ -57,6 +87,35 @@ export default function CustomRequest() {
   const carLabel = s.mode === 'catalog' ? (car ? `${car.brand.name} ${car.model}` : '') : s.carName.trim();
   const carSub = s.mode === 'catalog' ? `${d.custom.fromOurCars} · ${car?.year ?? ''}` : d.custom.manualEntry;
   const goStep = (step: number) => patch({ step });
+
+  const carSummary =
+    s.mode === 'catalog' && car ? (
+      <div className="flex flex-col gap-3">
+        <div className="aspect-[5/4] w-full overflow-hidden rounded-[8px] bg-[#e4e4e2]">
+          <Img src={car.image} alt={carLabel} sizes="320px" className="size-full object-cover object-[center_58%]" />
+        </div>
+        <div>
+          <p className="latin text-base font-semibold">{carLabel}</p>
+          <p className="mt-1 text-xs text-graphite">{carSub}</p>
+        </div>
+        <div className="flex items-center justify-between border-t border-silver pt-3 text-sm">
+          <div>
+            <p className="text-xs text-graphite">{d.common.cashPrice}</p>
+            <p className="font-semibold">
+              {formatNumber(car.price)} {d.currency}
+            </p>
+          </div>
+          {car.monthly > 0 && (
+            <div className="text-end">
+              <p className="text-xs text-graphite">{d.common.monthly}</p>
+              <p className="font-semibold text-brand-dark">
+                {formatNumber(car.monthly)} {d.currency}
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    ) : null;
 
   const submit = async () => {
     setBusy(true);
@@ -101,15 +160,15 @@ export default function CustomRequest() {
               /* optional */
             } finally {
               setBusy(false);
-              goStep(2);
+              goStep(car && s.mode === 'catalog' && paramCar ? 3 : 2);
             }
           }}
         />
       ),
       side: (
         <SidePanel>
-          <h3 className="text-h3 font-semibold">{d.custom.sideTitle}</h3>
-          <p className="mt-3 text-sm text-graphite">{d.custom.sideText}</p>
+          <h3 className="text-h3 font-semibold">{carSummary ? d.custom.requested : d.custom.sideTitle}</h3>
+          {carSummary ? <div className="mt-4">{carSummary}</div> : <p className="mt-3 text-sm text-graphite">{d.custom.sideText}</p>}
         </SidePanel>
       ),
     },
@@ -180,8 +239,14 @@ export default function CustomRequest() {
       side: (
         <SidePanel>
           <h3 className="text-h3 font-semibold">{d.custom.requested}</h3>
-          <p className="latin mt-4 text-base font-semibold">{carLabel}</p>
-          <p className="mt-2 text-sm text-graphite">{carSub}</p>
+          {carSummary ? (
+            <div className="mt-4">{carSummary}</div>
+          ) : (
+            <>
+              <p className="latin mt-4 text-base font-semibold">{carLabel}</p>
+              <p className="mt-2 text-sm text-graphite">{carSub}</p>
+            </>
+          )}
         </SidePanel>
       ),
     },
@@ -210,9 +275,13 @@ export default function CustomRequest() {
           <SidePanel>
             <h3 className="text-h3 font-semibold">{d.steps.summary}</h3>
             <div className="my-4 h-px bg-silver" />
-            <p className="text-sm text-graphite">{d.custom.requested}</p>
-            <p className="latin mt-3 text-base font-semibold">{carLabel}</p>
-            <p className="mt-3 text-sm text-graphite">{carSub}</p>
+            <p className="mb-3 text-sm text-graphite">{d.custom.requested}</p>
+            {carSummary ?? (
+              <>
+                <p className="latin text-base font-semibold">{carLabel}</p>
+                <p className="mt-3 text-sm text-graphite">{carSub}</p>
+              </>
+            )}
             {s.requestId && <p className="latin mt-3 text-xs text-graphite">#{s.requestId}</p>}
           </SidePanel>
           <Button variant="outline" size="lg" className="rounded-[8px] border-silver" onClick={() => setS({ ...initial, contact: s.contact })}>

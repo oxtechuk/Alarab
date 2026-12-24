@@ -91,6 +91,11 @@ html[lang='ar'] :is(h1, h2, h3):not(.latin) {
   display: none;
 }
 
+/* Hide the floating cookie-settings button (replaced by the WhatsApp widget) */
+.sk-cc-reopen {
+  display: none !important;
+}
+
 /* Range slider (down payment) */
 .range-brand {
   -webkit-appearance: none;

@@ -138,7 +138,7 @@ export default function CarDetails() {
             <ButtonLink to={routes.calculatorFor(car.slug)} variant="outline" className="min-w-[172px] border-ink">
               {d.car.applyFinance}
             </ButtonLink>
-            <ButtonLink to={routes.calculatorFor(car.slug)} className="min-w-[158px]">
+            <ButtonLink to={routes.requestCarFor(car.slug)} className="min-w-[158px]">
               {d.car.reserve}
             </ButtonLink>
           </div>

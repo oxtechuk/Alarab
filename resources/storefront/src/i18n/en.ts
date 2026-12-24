@@ -120,7 +120,7 @@ const en: Dict = {
     perMonth: 'SAR / month',
     termNote: '{n} months · {rate}% profit rate',
     applyFinance: 'Apply for finance',
-    reserve: 'Reserve this car',
+    reserve: 'Order Car Now',
     compareBefore: 'Compare before you choose',
     compareWith: 'Compare with another car',
     calculator: 'Finance calculator',
@@ -351,7 +351,7 @@ const en: Dict = {
     restartNote: 'Start a new selection when needed instead of resubmitting the same request.',
   },
   custom: {
-    title: 'Custom request',
+    title: 'Order Car Now',
     startText: 'Enter your contact details first, then specify the car and complete your request.',
     sideTitle: 'What happens next?',
     sideText: 'You specify the car you want, then complete your finance details and send the custom request.',
@@ -372,7 +372,7 @@ const en: Dict = {
     requested: 'Requested car',
     fromOurCars: 'Chosen from our cars',
     manualEntry: 'Entered manually',
-    submit: 'Send custom request',
+    submit: 'Submit Car Order',
     doneText: 'Your custom request was received. The team will contact you on your registered mobile during working hours.',
     doneNote: 'Receiving the request does not mean finance approval.',
     doneSteps: [
