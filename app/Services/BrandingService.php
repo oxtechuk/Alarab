@@ -18,11 +18,11 @@ class BrandingService
     private const HEX_PATTERN = '/^#[0-9A-Fa-f]{6}$/';
 
     private const DEFAULTS = [
-        'primary_color' => '#002F29',
-        'primary_hover_color' => '#001F1B',
-        'secondary_color' => '#D5F500',
-        'accent_color' => '#D5F500',
-        'sidebar_bg_color' => '#002F29',
+        'primary_color' => '#D71920',
+        'primary_hover_color' => '#A3121A',
+        'secondary_color' => '#1E1E1E',
+        'accent_color' => '#D71920',
+        'sidebar_bg_color' => '#161618',
     ];
 
     /**
@@ -59,7 +59,7 @@ class BrandingService
         ])->pluck('value', 'key');
 
         return [
-            'company_name' => $company?->name ?? 'Tameed',
+            'company_name' => $company?->name ?? 'العربة الموثوقة',
             'logo_url' => $logoUrl,
             'primary_color' => $this->resolveColor($branding?->primary_color, 'primary_color'),
             'primary_hover_color' => $this->resolveColor($branding?->primary_hover_color, 'primary_hover_color'),

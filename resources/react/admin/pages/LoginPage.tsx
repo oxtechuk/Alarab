@@ -39,7 +39,7 @@ export const LoginPage: React.FC = () => {
             ? (window as any).__ADMIN_SETTINGS__ || {}
             : {};
 
-    const bgImage = adminSettings.login_bg || null;
+    const bgImage = adminSettings.login_bg || '/storefront/images/banners/hero-financing.webp';
     const logoSrc = adminSettings.login_logo || adminSettings.site_logo || '/images/logo.png';
 
     // Title and Subtitle handling:
@@ -80,7 +80,7 @@ export const LoginPage: React.FC = () => {
             )}
 
             <div className="relative z-10 w-full max-w-md bg-[var(--surface-primary)] rounded-[var(--radius-xl)] shadow-2xl overflow-hidden border border-white/10 backdrop-blur-md">
-                <div className="p-8 text-center bg-[var(--tenant-primary)] text-white transition-all">
+                <div className="p-8 text-center bg-[#161618] border-b-2 border-[var(--tenant-primary)] text-white transition-all">
                     <img
                         src={logoSrc}
                         alt={t('login.logo_alt')}

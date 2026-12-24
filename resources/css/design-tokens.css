@@ -4,13 +4,13 @@
 
 /* Tenant Branding — overridable per tenant via JS */
 :root {
-  --tenant-primary:       #002F29;
-  --tenant-primary-hover: #001F1B;
-  --tenant-secondary:     #D5F500;
-  --tenant-accent:        #D5F500;
-  --tenant-sidebar-bg:    #002F29;
+  --tenant-primary:       #D71920;
+  --tenant-primary-hover: #A3121A;
+  --tenant-secondary:     #1E1E1E;
+  --tenant-accent:        #D71920;
+  --tenant-sidebar-bg:    #161618;
   --tenant-logo-url:      "/images/logo.png";
-  --tenant-company-name:  "تعميد";
+  --tenant-company-name:  "العربة الموثوقة";
   --tenant-warm-white:    #F5F4EF;
 
   /* Backward Compatibility Aliases for Public Components */
