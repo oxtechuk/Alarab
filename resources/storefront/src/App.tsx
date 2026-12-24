@@ -32,6 +32,7 @@ export default function App() {
             <Route path="compare" element={<Compare />} />
             <Route path="offers" element={<Offers />} />
             <Route path="finance-calculator" element={<FinanceCalculator />} />
+            <Route path="calculator" element={<Navigate to="/finance-calculator" replace />} />
             <Route path="request-car" element={<CustomRequest />} />
             <Route path="custom-request" element={<Navigate to="/request-car" replace />} />
             <Route path="about" element={<About />} />

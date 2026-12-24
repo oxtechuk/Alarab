@@ -23,7 +23,7 @@ function HeroCarousel() {
 
   if (s.isBanner) {
     const side =
-      'latin absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-2xl leading-none text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink md:size-12';
+      'absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink md:size-12';
     return (
       <section className="relative overflow-hidden bg-ink" aria-roledescription="carousel">
         <Link to={s.cta.href} className="block" aria-label={l(s.title)}>
@@ -35,12 +35,14 @@ function HeroCarousel() {
         {total > 1 && (
           <>
             <button onClick={() => go(-1)} aria-label={d.home.prevSlide} className={cn(side, 'start-3 md:start-6')}>
-              <span className="ltr:hidden">›</span>
-              <span className="rtl:hidden">‹</span>
+              <svg viewBox="0 0 24 24" className="size-5 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
             </button>
             <button onClick={() => go(1)} aria-label={d.home.nextSlide} className={cn(side, 'end-3 md:end-6')}>
-              <span className="ltr:hidden">‹</span>
-              <span className="rtl:hidden">›</span>
+              <svg viewBox="0 0 24 24" className="size-5 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </button>
           </>
         )}
@@ -49,9 +51,11 @@ function HeroCarousel() {
   }
 
   return (
-    <section className="relative h-[460px] overflow-hidden bg-ink md:h-[584px]" aria-roledescription="carousel">
-      <Img key={s.id} src={s.image} alt={l(s.title)} priority sizes="100vw" className="absolute inset-0 size-full animate-fade-in object-cover [filter:saturate(0.4)_brightness(0.94)]" />
-      <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent via-40% to-black/95" aria-hidden />
+    <section className="relative h-[460px] overflow-hidden bg-gradient-to-br from-charcoal via-ink to-black md:h-[584px]" aria-roledescription="carousel">
+      {s.image && (
+        <Img key={s.id} src={s.image} alt={l(s.title)} priority sizes="100vw" className="absolute inset-0 size-full animate-fade-in object-cover [filter:saturate(0.6)_brightness(0.85)]" />
+      )}
+      <div className="absolute inset-0 bg-linear-to-b from-black/15 via-black/25 to-black/90" aria-hidden />
       <div className="container-x relative flex h-full items-end pb-8 md:pb-[33px]">
         <div className="flex w-full flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex max-w-[560px] flex-col gap-3 text-white">
@@ -64,22 +68,24 @@ function HeroCarousel() {
               onClick={() => go(-1)}
               disabled={total < 2}
               aria-label={d.home.prevSlide}
-              className="latin flex size-11 items-center justify-center rounded-full border border-white text-2xl leading-none transition-colors hover:bg-white hover:text-ink disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-white"
+              className="flex size-11 items-center justify-center rounded-full border border-white/80 transition-colors hover:bg-white hover:text-ink disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-white"
             >
-              <span className="ltr:hidden">›</span>
-              <span className="rtl:hidden">‹</span>
+              <svg viewBox="0 0 24 24" className="size-5 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
             </button>
-            <span className="latin text-xs font-medium tabular-nums">
+            <span dir="ltr" className="latin text-xs font-medium tabular-nums">
               {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>
             <button
               onClick={() => go(1)}
               disabled={total < 2}
               aria-label={d.home.nextSlide}
-              className="latin flex size-11 items-center justify-center rounded-full border border-white text-2xl leading-none transition-colors hover:bg-white hover:text-ink disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-white"
+              className="flex size-11 items-center justify-center rounded-full border border-white/80 transition-colors hover:bg-white hover:text-ink disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-white"
             >
-              <span className="ltr:hidden">‹</span>
-              <span className="rtl:hidden">›</span>
+              <svg viewBox="0 0 24 24" className="size-5 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </button>
           </div>
 
