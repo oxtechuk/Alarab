@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useAsync } from '@/hooks/useAsync';
 import { getFaqs, getSettings } from '@/services/content';
@@ -259,6 +260,19 @@ export default function Contact() {
           </div>
         </section>
       )}
+
+      <section className="container-x pt-12">
+        <Link to={routes.cars} className="block overflow-hidden rounded-[10px] shadow-sm transition-transform duration-300 hover:scale-[1.005]">
+          <img
+            src={`${import.meta.env.BASE_URL}images/banners/banner-rock-16x9.webp`}
+            alt={d.common.browseCars}
+            width={1920}
+            height={1080}
+            loading="lazy"
+            className="h-auto w-full"
+          />
+        </Link>
+      </section>
 
       <Faqs />
     </div>

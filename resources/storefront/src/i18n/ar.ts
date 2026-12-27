@@ -82,7 +82,7 @@ const ar = {
     search: 'بحث',
     browseByBrand: 'تصفّح حسب العلامة التجارية',
     featuredTitle: 'سيارات تستحق نظرة',
-    customTitle: 'مش لاقي السيارة\nاللي في بالك؟',
+    customTitle: 'ما لقيت السيارة\nاللي في بالك؟',
     customCta: 'اطلب سيارة بمواصفاتك',
     budgetTitle: 'سيارات حسب ميزانيتك',
     car: 'السيارة',

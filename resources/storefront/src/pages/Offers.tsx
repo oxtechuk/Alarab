@@ -134,13 +134,13 @@ export default function Offers() {
         ) : featured ? (
           <FeaturedOffer offer={featured} />
         ) : (
-          <Link to={routes.calculator} className="mx-auto block max-w-[420px]">
+          <Link to={routes.calculator} className="mx-auto block max-w-5xl overflow-hidden rounded-[10px] shadow-sm">
             <img
-              src={`${import.meta.env.BASE_URL}images/banners/promo-portrait.webp`}
+              src={`${import.meta.env.BASE_URL}images/banners/banner-najdi-16x9.webp`}
               alt={d.offers.title}
-              width={676}
-              height={815}
-              className="h-auto w-full rounded-[6px]"
+              width={1920}
+              height={1080}
+              className="h-auto w-full"
             />
           </Link>
         )}
@@ -156,6 +156,19 @@ export default function Offers() {
           </div>
         </section>
       )}
+
+      <section className="container-x py-10">
+        <Link to={routes.calculator} className="block overflow-hidden rounded-[10px] shadow-sm transition-transform duration-300 hover:scale-[1.005]">
+          <img
+            src={`${import.meta.env.BASE_URL}images/banners/banner-red-sky-16x9.webp`}
+            alt={d.offers.title}
+            width={1920}
+            height={1080}
+            loading="lazy"
+            className="h-auto w-full"
+          />
+        </Link>
+      </section>
 
       <section className="bg-neutral">
         <div className="container-x grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_620px]">

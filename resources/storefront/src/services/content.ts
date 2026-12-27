@@ -16,22 +16,32 @@ const mock = () => import('@/data/mock/content');
 
 const BANNERS = `${import.meta.env.BASE_URL}images/banners`;
 
-/** Designed banners shipped with the storefront: always shown first, before the slides from the dashboard */
+/** Designed banners shipped with the storefront: wide 1920x720 for desktop, 1920x1080 for mobile */
 const BUILT_IN_SLIDES: Slide[] = [
   {
     id: -1,
-    title: { ar: 'المنصة الأولى لتمويل السيارات الفاخرة', en: 'The leading platform for premium car financing' },
+    title: { ar: 'سيارتك اللي تتمناها.. تلقاها عندنا!', en: 'Find the car you dream of with us' },
     subtitle: { ar: '', en: '' },
-    image: `${BANNERS}/hero-financing.webp`,
-    mobileImage: `${BANNERS}/promo-portrait.webp`,
+    image: `${BANNERS}/hero-najdi-desktop.webp`,
+    mobileImage: `${BANNERS}/banner-najdi-16x9.webp`,
     isBanner: true,
-    cta: { label: { ar: 'تصفح السيارات', en: 'Browse cars' }, href: '/cars' },
+    cta: { label: { ar: 'اكتشف سياراتنا', en: 'Explore cars' }, href: '/cars' },
   },
   {
     id: -2,
-    title: { ar: 'سيارتك القادمة بثقة وأمان', en: 'Your next car, with trust and peace of mind' },
+    title: { ar: 'امتلك سيارتك.. تمويل يصل إلى 60 شهراً', en: 'Own your car with financing up to 60 months' },
     subtitle: { ar: '', en: '' },
-    image: `${BANNERS}/hero-trust.webp`,
+    image: `${BANNERS}/hero-red-sky-desktop.webp`,
+    mobileImage: `${BANNERS}/banner-red-sky-16x9.webp`,
+    isBanner: true,
+    cta: { label: { ar: 'اختر سيارتك الآن', en: 'Choose your car' }, href: '/finance-calculator' },
+  },
+  {
+    id: -3,
+    title: { ar: 'خيارات أكثر.. وسيارتك أقرب!', en: 'More choices, closer to your next car' },
+    subtitle: { ar: '', en: '' },
+    image: `${BANNERS}/hero-rock-desktop.webp`,
+    mobileImage: `${BANNERS}/banner-rock-16x9.webp`,
     isBanner: true,
     cta: { label: { ar: 'تصفح السيارات', en: 'Browse cars' }, href: '/cars' },
   },

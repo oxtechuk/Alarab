@@ -62,7 +62,7 @@
 
     // 7. Resolve Tracking Pixels & Marketing IDs
     $gaId = trim((string) ($globalSettings['google_analytics_id'] ?? ($globalSettings->get('google_analytics_id') ?? '')));
-    $gtmId = trim((string) ($globalSettings['google_tag_manager_id'] ?? ($globalSettings->get('google_tag_manager_id') ?? ($globalSettings['gtm_id'] ?? ($globalSettings->get('gtm_id') ?? '')))));
+    $gtmId = trim((string) ($globalSettings['google_tag_manager_id'] ?? ($globalSettings->get('google_tag_manager_id') ?? ($globalSettings['gtm_id'] ?? ($globalSettings->get('gtm_id') ?? ''))))) ?: 'GTM-KB5W49CD';
     $metaPixelId = trim((string) ($globalSettings['meta_pixel_id'] ?? ($globalSettings->get('meta_pixel_id') ?? ($globalSettings['facebook_pixel_id'] ?? ($globalSettings->get('facebook_pixel_id') ?? '')))));
     $tiktokPixelId = trim((string) ($globalSettings['tiktok_pixel_id'] ?? ($globalSettings->get('tiktok_pixel_id') ?? '')));
     $snapPixelId = trim((string) ($globalSettings['snapchat_pixel_id'] ?? ($globalSettings->get('snapchat_pixel_id') ?? ($globalSettings['snap_pixel_id'] ?? ($globalSettings->get('snap_pixel_id') ?? '')))));
@@ -110,6 +110,16 @@
     </script>
     @endif
 
+    @if (!empty($gtmId))
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id={{ $gtmId }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    @endif
+
     @if (!empty($gaId))
     <!-- Google Analytics 4 (async, does not block rendering) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaId }}"></script>
@@ -121,19 +131,10 @@
     </script>
     @endif
 
-    @if (!empty($gtmId) || !empty($metaPixelId) || !empty($tiktokPixelId) || !empty($snapPixelId))
+    @if (!empty($metaPixelId) || !empty($tiktokPixelId) || !empty($snapPixelId))
     <!-- Marketing & Analytics Tracking (Deferred to avoid blocking page load) -->
     <script>
         function loadMarketingPixels() {
-            @if (!empty($gtmId))
-            // Google Tag Manager
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','{{ $gtmId }}');
-            @endif
-
             @if (!empty($metaPixelId))
             // Meta Pixel
             !function(f,b,e,v,n,t,s)
