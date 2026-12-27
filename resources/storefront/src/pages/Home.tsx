@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useAsync } from '@/hooks/useAsync';
@@ -15,23 +15,66 @@ function HeroCarousel() {
   const { d, l } = useI18n();
   const { data: slides, loading } = useAsync(getSlides, []);
   const [index, setIndex] = useState(0);
-  if (loading) return <HeroSkeleton />;
-  if (!slides?.length) return <div className="h-[460px] bg-ink md:h-[584px]" />;
-  const s = slides[Math.min(index, slides.length - 1)];
-  const total = slides.length;
+  const [paused, setPaused] = useState(false);
+
+  const list = slides ?? [];
+  const total = list.length;
+  const activeIndex = total > 0 ? Math.min(index, total - 1) : 0;
   const go = (delta: number) => setIndex((i) => (i + delta + total) % total);
+
+  useEffect(() => {
+    if (total < 2 || paused) return;
+    const timer = window.setInterval(() => {
+      setIndex((i) => (i + 1) % total);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [total, paused]);
+
+  if (loading) return <HeroSkeleton />;
+  if (!total) return <div className="h-[460px] bg-ink md:h-[584px]" />;
+
+  const s = list[activeIndex];
 
   if (s.isBanner) {
     const side =
-      'absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink md:size-12';
+      'absolute top-1/2 z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink md:size-12';
     return (
-      <section className="relative overflow-hidden bg-ink" aria-roledescription="carousel">
-        <Link to={s.cta.href} className="block" aria-label={l(s.title)}>
-          <picture key={s.id}>
-            {s.mobileImage && <source media="(max-width: 767px)" srcSet={s.mobileImage} />}
-            <img src={s.image} alt={l(s.title)} fetchPriority="high" decoding="async" className="block h-auto w-full animate-fade-in" />
-          </picture>
-        </Link>
+      <section
+        className="relative overflow-hidden bg-ink"
+        aria-roledescription="carousel"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        <div className="relative grid">
+          {list.map((slide, i) => {
+            const active = i === activeIndex;
+            return (
+              <Link
+                key={slide.id}
+                to={slide.cta.href}
+                aria-label={l(slide.title)}
+                aria-hidden={!active}
+                tabIndex={active ? undefined : -1}
+                className={cn(
+                  'col-start-1 row-start-1 block transition-opacity duration-500 ease-out',
+                  active ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0',
+                )}
+              >
+                <picture>
+                  {slide.mobileImage && <source media="(max-width: 767px)" srcSet={slide.mobileImage} />}
+                  <img
+                    src={slide.image}
+                    alt={l(slide.title)}
+                    loading="eager"
+                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                    decoding="async"
+                    className="block h-auto w-full"
+                  />
+                </picture>
+              </Link>
+            );
+          })}
+        </div>
         {total > 1 && (
           <>
             <button onClick={() => go(-1)} aria-label={d.home.prevSlide} className={cn(side, 'start-3 md:start-6')}>
@@ -44,6 +87,21 @@ function HeroCarousel() {
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
+            <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-sm md:bottom-5">
+              {list.map((slide, i) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`${i + 1} / ${total}`}
+                  aria-current={i === activeIndex ? 'true' : undefined}
+                  className={cn(
+                    'h-2 rounded-full transition-all duration-300',
+                    i === activeIndex ? 'w-7 bg-brand' : 'w-2 bg-white/60 hover:bg-white',
+                  )}
+                />
+              ))}
+            </div>
           </>
         )}
       </section>
@@ -291,42 +349,82 @@ function BudgetSection() {
         </ArrowLink>
       </div>
       {loading ? <TableRowsSkeleton /> : (
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-start">
-          <thead>
-            <tr className="bg-neutral">
-              <th className="px-4 py-3 text-start text-base font-semibold">{d.home.car}</th>
-              <th className="w-[208px] px-4 py-3 text-start text-sm font-normal text-graphite">{d.common.monthly}</th>
-              <th className="w-[208px] px-4 py-3 text-start text-sm font-normal text-graphite">{d.common.cashPrice}</th>
-              <th className="w-[132px] px-4 py-3" />
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((c) => (
-              <tr key={c.id} className="border-b border-neutral transition-colors hover:bg-neutral/40">
-                <td className="px-4 py-3">
-                  <Link to={routes.car(c.slug)} className="flex items-center gap-[15px]">
-                    <Img src={c.image} alt={c.model} sizes="120px" className="h-[68px] w-[88px] shrink-0 rounded-[6px] bg-[#ececec] object-cover object-[center_58%]" />
-                    <span className="flex flex-col gap-[3px]">
-                      <span className="latin text-base font-semibold">{c.model}</span>
-                      <span className="latin text-xs font-medium text-graphite">
-                        {c.brand.name} · {c.year}
-                      </span>
-                    </span>
-                  </Link>
-                </td>
-                <td className="px-4 py-3 text-base font-semibold">{money(c.monthly)}</td>
-                <td className="px-4 py-3 text-base font-semibold">{money(c.price)}</td>
-                <td className="px-4 py-3 text-end whitespace-nowrap">
-                  <ArrowLink to={routes.calculatorFor(c.slug)} tone="brand">
-                    {d.common.requestThisCar}
-                  </ArrowLink>
-                </td>
+      <>
+        {/* Mobile card list: zero overflow and zero overlapping text */}
+        <ul className="flex flex-col gap-3 md:hidden">
+          {rows.map((c) => (
+            <li key={c.id} className="rounded-[10px] border border-neutral bg-white p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <Link to={routes.car(c.slug)} className="flex items-center gap-3">
+                <Img
+                  src={c.image}
+                  alt={c.model}
+                  sizes="110px"
+                  className="h-[72px] w-[92px] shrink-0 rounded-[8px] bg-[#ececec] object-cover object-[center_58%]"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="latin truncate text-sm font-semibold text-ink">{c.model}</p>
+                  <p className="latin mt-0.5 text-xs text-graphite">
+                    {c.brand.name} · {c.year}
+                  </p>
+                </div>
+              </Link>
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-neutral pt-2.5">
+                <div className="flex items-center gap-5">
+                  <div>
+                    <p className="text-[11px] text-graphite">{d.common.monthly}</p>
+                    <p className="text-sm font-semibold whitespace-nowrap text-brand-dark">{money(c.monthly)}</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] text-graphite">{d.common.cashPrice}</p>
+                    <p className="text-sm font-semibold whitespace-nowrap text-ink">{money(c.price)}</p>
+                  </div>
+                </div>
+                <ArrowLink to={routes.calculatorFor(c.slug)} tone="brand" className="shrink-0 text-xs font-semibold">
+                  {d.common.requestThisCar}
+                </ArrowLink>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {/* Desktop table */}
+        <div className="hidden overflow-x-auto md:block">
+          <table className="w-full border-collapse text-start">
+            <thead>
+              <tr className="bg-neutral">
+                <th className="px-4 py-3 text-start text-base font-semibold">{d.home.car}</th>
+                <th className="w-[180px] px-4 py-3 text-start text-sm font-normal text-graphite">{d.common.monthly}</th>
+                <th className="w-[180px] px-4 py-3 text-start text-sm font-normal text-graphite">{d.common.cashPrice}</th>
+                <th className="w-[148px] px-4 py-3" />
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {rows.map((c) => (
+                <tr key={c.id} className="border-b border-neutral transition-colors hover:bg-neutral/40">
+                  <td className="px-4 py-3">
+                    <Link to={routes.car(c.slug)} className="flex items-center gap-[15px]">
+                      <Img src={c.image} alt={c.model} sizes="120px" className="h-[68px] w-[88px] shrink-0 rounded-[6px] bg-[#ececec] object-cover object-[center_58%]" />
+                      <span className="flex min-w-0 flex-col gap-[3px]">
+                        <span className="latin text-base font-semibold">{c.model}</span>
+                        <span className="latin text-xs font-medium text-graphite">
+                          {c.brand.name} · {c.year}
+                        </span>
+                      </span>
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3 text-base font-semibold whitespace-nowrap">{money(c.monthly)}</td>
+                  <td className="px-4 py-3 text-base font-semibold whitespace-nowrap">{money(c.price)}</td>
+                  <td className="px-4 py-3 text-end whitespace-nowrap">
+                    <ArrowLink to={routes.calculatorFor(c.slug)} tone="brand">
+                      {d.common.requestThisCar}
+                    </ArrowLink>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
       )}
     </section>
   );

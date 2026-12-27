@@ -47,11 +47,15 @@ const BUILT_IN_SLIDES: Slide[] = [
   },
 ];
 
+const isValidSlide = (s: Slide): boolean =>
+  Boolean(s.image && !/https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?/i.test(s.image));
+
 export async function getSlides(): Promise<Slide[]> {
   if (USE_MOCK) return mockDelay([...BUILT_IN_SLIDES, ...(await mock()).slides]);
   return cached('home:slides', async () => {
     try {
-      return [...BUILT_IN_SLIDES, ...((await SitekitApi.home()).hero_slides ?? []).map(toSlide)];
+      const apiSlides = ((await SitekitApi.home()).hero_slides ?? []).map(toSlide).filter(isValidSlide);
+      return [...BUILT_IN_SLIDES, ...apiSlides];
     } catch {
       return BUILT_IN_SLIDES;
     }

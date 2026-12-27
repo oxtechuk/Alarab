@@ -40,7 +40,7 @@ function FeaturedOffer({ offer }: { offer: Offer }) {
           alt={l(offer.title)}
           priority
           sizes="(min-width: 1024px) 824px, 100vw"
-          className={cn('aspect-[824/519] w-full rounded-[4px]', offer.imageFit === 'contain' ? 'bg-neutral object-contain' : 'object-cover')}
+          className={cn('aspect-[16/9] w-full rounded-[6px]', offer.imageFit === 'contain' ? 'bg-neutral object-contain' : 'object-cover')}
         />
         <figcaption className="text-sm text-graphite">{d.offers.caption}</figcaption>
       </figure>
@@ -90,7 +90,7 @@ function OfferCard({ offer }: { offer: Offer }) {
       to={offer.carSlug ? routes.car(offer.carSlug) : routes.offers}
       className="group flex flex-col overflow-hidden rounded-[6px] border border-silver bg-white transition-shadow hover:shadow-[0_12px_32px_-18px_rgba(0,0,0,0.35)]"
     >
-      <div className="h-[198px] overflow-hidden bg-neutral">
+      <div className="aspect-[16/9] overflow-hidden bg-neutral">
         <Img
           src={offer.image}
           alt={l(offer.title)}
