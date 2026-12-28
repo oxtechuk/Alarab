@@ -36,6 +36,7 @@ const LeadsPage = React.lazy(() => import('../pages/LeadsPage').then(m => ({ def
 const BookingsPage = React.lazy(() => import('../pages/BookingsPage').then(m => ({ default: m.BookingsPage })));
 const CarsPage = React.lazy(() => import('../pages/CarsPage').then(m => ({ default: m.CarsPage })));
 const CarFormPage = React.lazy(() => import('../pages/CarFormPage').then(m => ({ default: m.CarFormPage })));
+const AgenciesPage = React.lazy(() => import('../pages/AgenciesPage').then(m => ({ default: m.AgenciesPage })));
 const EmployeesPage = React.lazy(() => import('../pages/EmployeesPage').then(m => ({ default: m.EmployeesPage })));
 const RolesPage = React.lazy(() => import('../pages/RolesPage').then(m => ({ default: m.RolesPage })));
 const SettingsPage = React.lazy(() => import('../pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
@@ -47,6 +48,8 @@ const SalemAssistantPage = React.lazy(() => import('../pages/SalemAssistantPage'
 const AiAssistantPage = React.lazy(() =>import('../pages/AiAssistantPage').then(m => ({ default: m.AiAssistantPage })));
 const WhatsAppPage = React.lazy(() => import('../pages/WhatsAppPage').then(m => ({ default: m.WhatsAppPage })));
 const WhatsAppConversationsPage = React.lazy(() => import('../pages/WhatsAppConversationsPage').then(m => ({ default: m.WhatsAppConversationsPage })));
+const VisitorTrackingPage = React.lazy(() => import('../pages/VisitorTrackingPage').then(m => ({ default: m.VisitorTrackingPage })));
+const MobileAppPage = React.lazy(() => import('../pages/MobileAppPage').then(m => ({ default: m.MobileAppPage })));
 
 // Lazy Loaded Catalog Sub-Module Pages
 const BrandsPage = React.lazy(() => import('../pages/catalog/CatalogSubPages').then(m => ({ default: m.BrandsPage })));
@@ -192,6 +195,14 @@ export const AppRoutes: React.FC = () => {
                     element={
                         <Suspense fallback={<PageFallback />}>
                             <OffersManagerPage />
+                        </Suspense>
+                    }
+                />
+                <Route
+                    path="agencies"
+                    element={
+                        <Suspense fallback={<PageFallback />}>
+                            <AgenciesPage />
                         </Suspense>
                     }
                 />
@@ -522,6 +533,22 @@ export const AppRoutes: React.FC = () => {
                     element={
                         <Suspense fallback={<PageFallback />}>
                             <WhatsAppConversationsPage />
+                        </Suspense>
+                    }
+                />
+                <Route
+                    path="visitor-tracking"
+                    element={
+                        <Suspense fallback={<PageFallback />}>
+                            <VisitorTrackingPage />
+                        </Suspense>
+                    }
+                />
+                <Route
+                    path="mobile-app"
+                    element={
+                        <Suspense fallback={<PageFallback />}>
+                            <MobileAppPage />
                         </Suspense>
                     }
                 />

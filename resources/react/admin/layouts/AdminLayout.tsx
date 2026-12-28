@@ -12,6 +12,7 @@ import {
     Sparkles,
     ShieldCheck,
     BadgePercent,
+    Building2,
     Users,
     Calculator,
     Share2,
@@ -48,6 +49,8 @@ import {
     FolderX,
     RefreshCw,
     Bot,
+    Cookie,
+    Smartphone,
     MessageCircle,
 } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -59,6 +62,7 @@ import { Badge } from '../components/ui/Badge';
 import { BrandingProvider, useBranding, useThemeShield } from '../context/BrandingContext';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary';
 import { TenantLogo } from '../../shared/components/branding/TenantLogo';
+import { SalemLauncher } from '../components/salem/SalemLauncher';
 
 interface NavItem {
     label: string;
@@ -198,7 +202,7 @@ const AdminLayoutInner: React.FC = () => {
         staleTime: 1000 * 60 * 5,
         retry: false,
     });
-    const MODULE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = { 'ai-assistant': Bot, whatsapp: MessageCircle };
+    const MODULE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = { 'ai-assistant': Bot, whatsapp: MessageCircle, 'visitor-tracking': Cookie, 'mobile-app': Smartphone };
 
     // Build module links: admins see all enabled modules; employees see enabled modules they have permission for (never settings).
     const enabledModuleLinks: { path: string; label: string; icon: React.ComponentType<{ className?: string }>; unread?: number }[] = (Array.isArray(modules) ? modules : [])
@@ -250,6 +254,7 @@ const AdminLayoutInner: React.FC = () => {
                     { label: t('nav.items.features'), path: '/admin/catalog/features', icon: Sparkles, perm: 'manage-features' },
                     { label: t('nav.items.safety'), path: '/admin/catalog/safety', icon: ShieldCheck, perm: 'manage-safety-features' },
                     { label: t('nav.items.offers'), path: '/admin/catalog/offers', icon: BadgePercent, perm: 'manage-offers' },
+                    { label: t('nav.items.agencies'), path: '/admin/agencies', icon: Building2, perm: 'manage-agencies' },
                 ],
             },
             {
@@ -586,6 +591,7 @@ const AdminLayoutInner: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-3">
+                        <SalemLauncher />
                         {/* Flag Language Switcher */}
                         <button
                             type="button"
