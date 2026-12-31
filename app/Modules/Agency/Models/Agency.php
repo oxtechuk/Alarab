@@ -19,7 +19,7 @@ class Agency extends Model
     /**
      * @var list<string>
      */
-    protected $fillable = ['name', 'phone', 'notes'];
+    protected $fillable = ['name', 'contact_name', 'phone', 'notes'];
 
     public function cars(): BelongsToMany
     {

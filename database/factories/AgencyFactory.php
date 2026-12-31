@@ -21,6 +21,7 @@ class AgencyFactory extends Factory
     {
         return [
             'name' => fake()->unique()->company(),
+            'contact_name' => fake()->name(),
             'phone' => fake()->numerify('05########'),
         ];
     }

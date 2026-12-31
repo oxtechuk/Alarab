@@ -52,8 +52,10 @@ class AgencyApiTest extends TestCase
     {
         $this->actingAs($this->admin, 'employee');
 
-        $id = $this->postJson(route('api.v1.agencies.store'), ['name' => 'توكيل الجميح', 'phone' => '0500000000'])
+        $id = $this->postJson(route('api.v1.agencies.store'), ['name' => 'توكيل الجميح', 'contact_name' => 'أحمد علي', 'phone' => '0500000000'])
             ->assertCreated()
+            ->assertJsonPath('data.contact_name', 'أحمد علي')
+            ->assertJsonPath('data.phone', '0500000000')
             ->assertJsonPath('data.name', 'توكيل الجميح')
             ->assertJsonPath('data.cars_quantity', 0)
             ->json('data.id');

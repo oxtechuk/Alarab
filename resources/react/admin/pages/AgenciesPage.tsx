@@ -11,6 +11,7 @@ import type { ApiResponse } from '../types/auth';
 interface Agency {
     id: number;
     name: string;
+    contact_name?: string | null;
     phone?: string | null;
     notes?: string | null;
     cars_count: number;
@@ -75,7 +76,7 @@ const Spinner: React.FC = () => (
 
 const AgencyModal: React.FC<{ agency?: Agency; onClose: () => void }> = ({ agency, onClose }) => {
     const queryClient = useQueryClient();
-    const [form, setForm] = useState({ name: agency?.name ?? '', phone: agency?.phone ?? '', notes: agency?.notes ?? '' });
+    const [form, setForm] = useState({ name: agency?.name ?? '', contact_name: agency?.contact_name ?? '', phone: agency?.phone ?? '', notes: agency?.notes ?? '' });
 
     const save = useMutation({
         mutationFn: () => (agency ? apiClient.put(`/agencies/${agency.id}`, form) : apiClient.post('/agencies', form)),
@@ -95,7 +96,8 @@ const AgencyModal: React.FC<{ agency?: Agency; onClose: () => void }> = ({ agenc
                 }}
             >
                 <Input label="اسم التوكيل أو الشركة" name="name" required maxLength={150} autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-                <Input label="رقم الهاتف (اختياري)" name="phone" maxLength={30} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                <Input label="اسم المسؤول" name="contact_name" maxLength={150} value={form.contact_name} onChange={(e) => setForm({ ...form, contact_name: e.target.value })} />
+                <Input label="رقم المسؤول" type="tel" dir="ltr" name="phone" maxLength={30} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
                 <Input label="ملاحظات (اختياري)" name="notes" maxLength={1000} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
                 {save.isError && <p className="text-xs text-rose-600 font-medium">{errorMessage(save.error)}</p>}
                 <div className="flex justify-end gap-2">
@@ -361,6 +363,9 @@ export const AgenciesPage: React.FC = () => {
                                 <div className="flex items-start justify-between gap-2">
                                     <div className="min-w-0">
                                         <h3 className="font-bold text-sm text-slate-800 break-words">{agency.name}</h3>
+                                        {agency.contact_name && (
+                                            <p className="text-xs text-slate-500 mt-1">المسؤول: {agency.contact_name}</p>
+                                        )}
                                         {agency.phone && (
                                             <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
                                                 <Phone className="h-3 w-3" /> <span dir="ltr">{agency.phone}</span>

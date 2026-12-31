@@ -16,6 +16,7 @@ final class AgencyRequest extends ApiBaseRequest
     {
         return [
             'name' => ['required', 'string', 'max:150', Rule::unique('agencies', 'name')->ignore($this->route('agency'))],
+            'contact_name' => ['nullable', 'string', 'max:150'],
             'phone' => ['nullable', 'string', 'max:30'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ];
