@@ -7,6 +7,9 @@ namespace Tests\Feature\Api\V1;
 use App\Models\Brand;
 use App\Models\Car;
 use App\Models\Employee;
+use App\Models\Feature;
+use App\Models\SafetyFeature;
+use App\Models\Specification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
@@ -147,5 +150,28 @@ class CarApiTest extends TestCase
         $defaultImage = Car::getDefaultCarImage();
         $this->assertSame($defaultImage, $res->json('data.main_image'));
         $this->assertSame($defaultImage, $res->json('data.thumbnail'));
+    }
+
+    public function test_emptied_specs_features_and_safety_are_cleared_from_the_multipart_form(): void
+    {
+        $car = Car::factory()->create();
+        $car->specifications()->attach(Specification::create(['name' => ['ar' => 'أ', 'en' => 'A']]));
+        $car->features_list()->attach(Feature::create(['name' => ['ar' => 'ب', 'en' => 'B']]));
+        $car->safety_features()->attach(SafetyFeature::create(['name' => ['ar' => 'ج', 'en' => 'C']]));
+
+        // The admin form sends an empty string for a list with nothing selected.
+        $this->actingAs($this->admin, 'employee')
+            ->post(route('api.v1.cars.update', $car), [
+                '_method' => 'PUT',
+                'name' => ['ar' => 'سيارة'],
+                'brand_id' => $car->brand_id,
+                'specifications' => '',
+                'features_list' => '',
+                'safety_features' => '',
+            ], ['Accept' => 'application/json'])
+            ->assertOk()
+            ->assertJsonPath('data.specifications', [])
+            ->assertJsonPath('data.features_list', [])
+            ->assertJsonPath('data.safety_features', []);
     }
 }

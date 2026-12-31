@@ -33,6 +33,7 @@ export const ChecklistSelector: React.FC<ChecklistSelectorProps> = ({
     const [search, setSearch] = useState('');
     const [quickName, setQuickName] = useState('');
     const [creating, setCreating] = useState(false);
+    const [createError, setCreateError] = useState<string | null>(null);
 
     const filtered = items.filter((item) =>
         item.name.toLowerCase().includes(search.toLowerCase().trim())
@@ -60,10 +61,13 @@ export const ChecklistSelector: React.FC<ChecklistSelectorProps> = ({
         const val = (nameToCreate ?? quickName).trim();
         if (!onQuickCreate || !val) return;
         setCreating(true);
+        setCreateError(null);
         try {
             await onQuickCreate(val);
             setQuickName('');
             setSearch('');
+        } catch (err: any) {
+            setCreateError(err?.response?.data?.message || t('shared.create_failed'));
         } finally {
             setCreating(false);
         }
@@ -145,6 +149,8 @@ export const ChecklistSelector: React.FC<ChecklistSelectorProps> = ({
                     </div>
                 )}
             </div>
+
+            {createError && <p className="text-[11px] text-[var(--status-danger)]">{createError}</p>}
 
             {/* Items Grid */}
             {items.length === 0 ? (

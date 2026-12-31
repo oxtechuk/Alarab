@@ -295,6 +295,11 @@ export const CarFormPage: React.FC = () => {
                 formData.append(`safety_features[${idx}]`, String(safeId));
             });
 
+            // An empty list must still be sent, otherwise the API keeps the old selection
+            if (selectedSpecs.length === 0) formData.append('specifications', '');
+            if (selectedFeatures.length === 0) formData.append('features_list', '');
+            if (selectedSafety.length === 0) formData.append('safety_features', '');
+
             // Colors
             colors.forEach((col, idx) => {
                 formData.append(`color_names[${idx}]`, col.name);
