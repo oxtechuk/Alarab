@@ -8,9 +8,11 @@ use App\Http\Api\Contracts\ApiResponse;
 use App\Http\Controllers\Api\ApiBaseController;
 use App\Models\Car;
 use App\Modules\Agency\Http\Requests\AgencyCarRequest;
+use App\Modules\Agency\Http\Requests\CarAgenciesRequest;
 use App\Modules\Agency\Http\Resources\AgencyCarResource;
 use App\Modules\Agency\Models\Agency;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class AgencyCarController extends ApiBaseController
@@ -49,6 +51,34 @@ class AgencyCarController extends ApiBaseController
         $cars->setCollection(collect(AgencyCarResource::collection($cars->getCollection())->resolve()));
 
         return $this->respondPaginated($cars, 'Agency cars retrieved successfully');
+    }
+
+    /**
+     * Show the agencies holding a single car.
+     */
+    public function show(Car $car): ApiResponse
+    {
+        Gate::authorize('viewAny', Agency::class);
+
+        return $this->respondSuccess((new AgencyCarResource($car->load(self::RELATIONS)))->resolve());
+    }
+
+    /**
+     * Replace all agencies holding a car; an empty list unlinks it from every agency.
+     */
+    public function sync(CarAgenciesRequest $request, Car $car): ApiResponse
+    {
+        Gate::authorize('create', Agency::class);
+
+        $quantities = collect($request->validated('agencies'))
+            ->mapWithKeys(fn (array $agency): array => [(int) $agency['id'] => ['quantity' => (int) $agency['quantity']]]);
+
+        DB::transaction(fn () => $car->agencies()->sync($quantities->all()));
+
+        return $this->respondSuccess(
+            (new AgencyCarResource($car->load(self::RELATIONS)))->resolve(),
+            'Car agencies updated successfully'
+        );
     }
 
     /**

@@ -110,6 +110,46 @@ class AgencyApiTest extends TestCase
         $this->assertDatabaseHas('agency_car', ['agency_id' => $second->id, 'quantity' => 4]);
     }
 
+    public function test_car_agencies_can_be_replaced_and_cleared_in_one_request(): void
+    {
+        $car = Car::factory()->create();
+        [$old, $new] = Agency::factory()->count(2)->create();
+        $old->cars()->attach($car, ['quantity' => 2]);
+        $this->actingAs($this->admin, 'employee');
+
+        $this->putJson(route('api.v1.cars.agencies.sync', $car), ['agencies' => [['id' => $new->id, 'quantity' => 6]]])
+            ->assertOk()
+            ->assertJsonPath('data.total_quantity', 6);
+
+        $this->getJson(route('api.v1.cars.agencies.show', $car))
+            ->assertOk()
+            ->assertJsonCount(1, 'data.agencies')
+            ->assertJsonPath('data.agencies.0.id', $new->id);
+
+        $this->putJson(route('api.v1.cars.agencies.sync', $car), ['agencies' => []])->assertOk();
+        $this->assertDatabaseCount('agency_car', 0);
+    }
+
+    public function test_car_agencies_sync_rejects_invalid_input_and_keeps_existing_links(): void
+    {
+        $car = Car::factory()->create();
+        $agency = Agency::factory()->create();
+        $agency->cars()->attach($car, ['quantity' => 2]);
+        $url = route('api.v1.cars.agencies.sync', $car);
+
+        $this->actingAs($this->admin, 'employee');
+        $row = ['id' => $agency->id, 'quantity' => 1];
+        foreach ([[], ['agencies' => [$row, $row]], ['agencies' => [['id' => 0, 'quantity' => 1]]], ['agencies' => [['id' => $agency->id, 'quantity' => 0]]]] as $payload) {
+            $this->putJson($url, $payload)->assertUnprocessable();
+        }
+
+        $this->actingAs(Employee::factory()->create(), 'employee');
+        $this->getJson(route('api.v1.cars.agencies.show', $car))->assertForbidden();
+        $this->putJson($url, ['agencies' => []])->assertForbidden();
+
+        $this->assertDatabaseHas('agency_car', ['agency_id' => $agency->id, 'quantity' => 2]);
+    }
+
     public function test_quantity_must_be_a_positive_integer(): void
     {
         $agency = Agency::factory()->create();

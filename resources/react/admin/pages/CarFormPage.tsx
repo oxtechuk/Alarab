@@ -19,6 +19,7 @@ import { ImageDropzone, type ExistingImage } from '../../shared/components/crm/I
 import { ColorVariantsBuilder, type ColorVariant } from '../../shared/components/crm/ColorVariantsBuilder';
 import { ChecklistSelector } from '../../shared/components/crm/ChecklistSelector';
 import { SearchableSelect } from '../../shared/components/crm/SearchableSelect';
+import { CarAgenciesCard, useCarAgencies } from '../components/CarAgenciesCard';
 
 const QUICK_TRIMS = ['ستاندر', 'نص فل', 'فل كامل', 'سبورت', 'VIP'];
 
@@ -33,6 +34,9 @@ export const CarFormPage: React.FC = () => {
     const [activeTab, setActiveTab] = useState<'details' | 'media_colors'>('details');
     const [submitting, setSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    // Set once a new car is stored, so a retry updates it instead of creating a duplicate
+    const [createdId, setCreatedId] = useState<string | null>(null);
+    const carAgencies = useCarAgencies(id);
 
     // Form fields state
     const [nameAr, setNameAr] = useState('');
@@ -241,6 +245,13 @@ export const CarFormPage: React.FC = () => {
             return;
         }
 
+        const agenciesError = carAgencies.validate();
+        if (agenciesError) {
+            setActiveTab('details');
+            setErrorMessage(agenciesError);
+            return;
+        }
+
         setSubmitting(true);
         setErrorMessage(null);
 
@@ -308,16 +319,24 @@ export const CarFormPage: React.FC = () => {
                 formData.append('exterior_images[]', file);
             });
 
-            if (isEdit) {
+            let savedId = id ?? createdId;
+            if (savedId) {
                 formData.append('_method', 'PUT');
-                await apiClient.post(`/cars/${id}`, formData, {
+                await apiClient.post(`/cars/${savedId}`, formData, {
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
             } else {
-                await apiClient.post('/cars', formData, {
+                const res = await apiClient.post('/cars', formData, {
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
+                savedId = String(res.data.data.id);
+                setCreatedId(savedId);
             }
+
+            // Already stored: do not upload the same gallery files again if the next step is retried
+            setInteriorFiles([]);
+            setExteriorFiles([]);
+            await carAgencies.save(savedId);
 
             queryClient.invalidateQueries({ queryKey: ['admin', 'cars'] });
             navigate('/admin/cars');
@@ -637,6 +656,8 @@ export const CarFormPage: React.FC = () => {
                             </label>
                         </div>
                     </Card>
+
+                    <CarAgenciesCard state={carAgencies} />
 
                     <Card title={t('car_form.card_specs')}>
                         <div className="space-y-6">
